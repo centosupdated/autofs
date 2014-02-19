@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 32%{?dist}
+Release: 40%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -107,6 +107,13 @@ Patch91: autofs-5.0.7-teach-dumpmaps-to-output-simple-key-value-pairs.patch
 Patch92: autofs-5.0.7-fix-get_nfs_info-probe.patch
 Patch93: autofs-5.0.7-fix-portmap-lookup.patch
 Patch94: autofs-5.0.7-only-probe-specific-nfs-version-when-requested.patch
+Patch95: autofs-5.0.8-fix-ipv6-libtirpc-getport.patch
+Patch96: autofs-5.0.7-improve-timeout-option-description.patch
+Patch97: autofs-5.0.8-fix-ipv6-link-local-address-handling.patch
+Patch98: autofs-5.0.8-fix-fix-ipv6-libtirpc-getport.patch
+Patch99: autofs-5.0.8-get_nfs_info-should-query-portmapper-if-port-is-not-given.patch
+Patch100: autofs-5.0.8-fix-ipv6-libtirpc-getport-proto-not-set.patch
+Patch101: autofs-5.0.8-fix-portmap-not-trying-proto-v2.patch
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -258,6 +265,13 @@ echo %{version}-%{release} > .version
 %patch92 -p1
 %patch93 -p1
 %patch94 -p1
+%patch95 -p1
+%patch96 -p1
+%patch97 -p1
+%patch98 -p1
+%patch99 -p1
+%patch100 -p1
+%patch101 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -349,6 +363,45 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Wed Feb 19 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-40
+- bz1063139 - autofs regression test failure.
+  - fix fix ipv6 libtirpc getport.
+  - get_nfs_info() should query portmapper if port is not given.
+  - fix rpc_portmap_getport() proto not set.
+  - fix portmap not trying proto v2.
+- Resolves: rhbz#1063139
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 1:5.0.7-39
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 1:5.0.7-38
+- Mass rebuild 2013-12-27
+
+* Sat Nov 30 2013 Ian Kent <ikent@redhat.com> - 1:5.0.7-37
+- bz1035977 - with IPv6 address automount fail with "hostname lookup failed"
+  - fix ipv6 link local address handling.
+- Resolves: rhbz#1035977
+
+* Tue Nov 19 2013 Ian Kent <ikent@redhat.com> - 1:5.0.7-35
+- bz1030705 - Default unmount is in 10 seconds, man page says 10 minutes
+  - improve timeout option description.
+- Related: rhbz#1030705
+
+* Tue Nov 19 2013 Ian Kent <ikent@redhat.com> - 1:5.0.7-35
+- bz1029611 - Fresh rhel7 install can't automount nfs exports
+  - fix ipv6 libtirpc getport function.
+- Related: rhbz#1029611
+
+* Thu Nov 14 2013 Ian Kent <ikent@redhat.com> - 1:5.0.7-34
+- bz1029611 - Fresh rhel7 install can't automount nfs exports
+  - fix revision in spec file.
+- Resolves: rhbz#1029611
+
+* Thu Nov 14 2013 Ian Kent <ikent@redhat.com> - 1:5.0.7-33
+- bz1029611 - Fresh rhel7 install can't automount nfs exports
+  - regenerate configure due to missing function.
+- Resolves: rhbz#1029611
+
 * Thu Nov 7 2013 Ian Kent <ikent@redhat.com> - 1:5.0.7-32
 - bz1011909 - NFSv4 UDP packet sent during automounting
   - only probe specific nfs version if requested.
