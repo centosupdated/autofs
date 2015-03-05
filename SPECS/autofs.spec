@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 40%{?dist}
+Release: 48%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -114,6 +114,165 @@ Patch98: autofs-5.0.8-fix-fix-ipv6-libtirpc-getport.patch
 Patch99: autofs-5.0.8-get_nfs_info-should-query-portmapper-if-port-is-not-given.patch
 Patch100: autofs-5.0.8-fix-ipv6-libtirpc-getport-proto-not-set.patch
 Patch101: autofs-5.0.8-fix-portmap-not-trying-proto-v2.patch
+Patch102: autofs-5.0.8-fix-negative-status-being-reset-on-map-read.patch
+Patch103: autofs-5.0.9-fix-fix-negative-status-being-reset-on-map-read.patch
+Patch104: autofs-5.0.9-check-for-non-existent-negative-entries-in-lookup_ghost.patch
+Patch105: autofs-5.0.7-allow-use-of-hosts-map-in-maps.patch
+Patch106: autofs-5.0.8-fix-options-compare.patch
+Patch107: autofs-5.0.8-fix-fix-options-compare.patch
+
+# pre-patches for amd parser series.
+Patch400: autofs-5.0.8-fix-max-declaration.patch
+Patch401: autofs-5.0.7-setup-program-map-env-from-macro-table.patch
+Patch402: autofs-5.0.7-add-short-host-name-standard-marco-variable.patch
+Patch403: autofs-5.0.8-fix-symlink-fail-message-in-mount_bind-c.patch
+Patch404: autofs-5.0.7-add-std-vars-to-program-map-invocation.patch
+Patch405: autofs-5.0.8-check-for-existing-offset-mount-before-mounting.patch
+Patch406: autofs-5.0.8-remove-macro-debug-prints.patch
+Patch407: autofs-5.0.8-fix-cache-readlock-not-taken-on-lookup.patch
+Patch408: autofs-5.0.7-fix-compilation-of-lookup_ldap_c-without-sasl.patch
+Patch409: autofs-5.0.8-fix-undefined-authtype_requires_creds-err-if-ldap-en.patch
+Patch410: autofs-5.0.8-pass-map_source-as-function-paramter-where-possible.patch
+Patch411: autofs-5.0.8-check-for-bind-onto-self-in-mount_bind-c.patch
+Patch412: autofs-5.0.8-fix-symlink-expire.patch
+Patch413: autofs-5.0.8-fix-master-map-type-check.patch
+Patch414: autofs-5.0.8-dont-clobber-mapent-for-negative-cache.patch
+Patch415: autofs-5.0.7-fix-bad-mkdir-permission-on-create.patch
+Patch416: autofs-5.0.8-fix-macro_addvar-and-move-init-to-main-thread.patch
+Patch417: autofs-5.0.8-change-walk_tree-to-take-ap.patch
+Patch418: autofs-5.0.8-add-negative-cache-lookup-to-hesiod-lookup.patch
+Patch419: autofs-5.0.8-fix-external-env-configure.patch
+Patch420: autofs-5.0.8-make-autofs-5-consistent-with-auto-master-5.patch
+Patch421: autofs-5.0.8-fix-map-source-with-type-lookup.patch
+Patch422: autofs-5.0.8-fix-fix-map-source-with-type-lookup.patch
+Patch423: autofs-5.0.8-fix-lookup_nss_mount-map-lookup.patch
+Patch424: autofs-5.0.8-dont-ignore-null-cache-entries-on-multi-mount-umount.patch
+Patch425: autofs-5.0.8-fix-inconsistent-error-returns-in-handle_packet_missing_direct.patch
+Patch426: autofs-5.0.8-simple-coverity-fixes.patch
+Patch427: autofs-5.0.8-remove-stale-debug-message.patch
+Patch428: autofs-5.0.8-fixes-for-samples-auto_master.patch
+Patch429: autofs-5.0.8-fix-variable-substitution-description.patch
+Patch430: autofs-5.0.8-fix-append-options-description-in-README_v5-release.patch
+Patch431: autofs-5.0.9-fix-mistake-in-assignment.patch
+Patch432: autofs-5.0.8-use-open-instead-of-access.patch
+Patch433: autofs-5.0.7-fix-crash-due-to-thread-unsafe-use-of-libldap.patch
+Patch434: autofs-5.0.8-fix-deadlock-in-init-ldap-connection.patch
+Patch435: autofs-5.0.8-extend-libldap-serialization.patch
+
+# amd parser series (set1)
+Patch500: autofs-5.0.9-amd-lookup-move-get_proximity-to-parse_subs-c.patch
+Patch501: autofs-5.0.9-amd-lookup-use-flags-in-map_source-for-format.patch
+Patch502: autofs-5.0.9-amd-lookup-rework-config-handling.patch
+Patch503: autofs-5.0.9-amd-lookup-add-conf-handling-for-amd-maps.patch
+Patch504: autofs-5.0.9-amd-lookup-split-config-into-init-and-config-settings.patch
+Patch505: autofs-5.0.9-amd-lookup-update-man-page-autofs-config-description.patch
+Patch506: autofs-5.0.9-amd-lookup-add-amd-config-descriptions-to-config.patch
+Patch507: autofs-5.0.9-amd-lookup-fix-lofs-mounting.patch
+Patch508: autofs-5.0.9-amd-lookup-add-merge_options-function.patch
+Patch509: autofs-5.0.9-amd-lookup-add-expandamdent-function.patch
+Patch510: autofs-5.0.9-amd-lookup-add-external-mounts-tracking-functions.patch
+Patch511: autofs-5.0.9-amd-lookup-add-amd-global-macro-vars.patch
+Patch512: autofs-5.0.9-amd-lookup-add-selector-handling-functions.patch
+Patch513: autofs-5.0.9-amd-lookup-add-parse_amd-c.patch
+Patch514: autofs-5.0.9-amd-lookup-add-parent-prefix-handling.patch
+Patch515: autofs-5.0.9-amd-lookup-add-lookup-vars.patch
+Patch516: autofs-5.0.9-amd-lookup-add-selector-handling.patch
+Patch517: autofs-5.0.9-amd-lookup-add-cut-handling.patch
+Patch518: autofs-5.0.9-amd-lookup-add-handling-of-amd-maps-in-the-master-map.patch
+Patch519: autofs-5.0.9-amd-lookup-add-cache-partial-match-functions.patch
+Patch520: autofs-5.0.9-amd-lookup-fix-expire-of-amd-nfs-mounts.patch
+Patch521: autofs-5.0.9-amd-lookup-add-lofs-ext-and-xfs-fs-types.patch
+Patch522: autofs-5.0.9-amd-lookup-add-key-matching-helper-function.patch
+Patch523: autofs-5.0.9-amd-lookup-update-lookup-file-to-handle-amd-keys.patch
+Patch524: autofs-5.0.9-amd-lookup-update-lookup-yp-to-handle-amd-keys.patch
+Patch525: autofs-5.0.9-amd-lookup-update-lookup-program-to-handle-amd-keys.patch
+Patch526: autofs-5.0.9-amd-lookup-update-lookup-nisplus-to-handle-amd-keys.patch
+Patch527: autofs-5.0.8-amd-lookup-update-lookup-ldap-to-handle-amd-keys.patch
+Patch528: autofs-5.0.8-amd-lookup-update-lookup-hesiod-to-handle-amd-keys.patch
+Patch529: autofs-5.0.9-amd-lookup-add-handling-of-unhandled-options.patch
+Patch530: autofs-5.0.9-amd-lookup-use-config-map_type-if-type-is-not-given.patch
+Patch531: autofs-5.0.9-amd-lookup-update-man-pages.patch
+Patch532: autofs-5.0.9-amd-lookup-add-remopts-handling.patch
+Patch533: autofs-5.0.9-amd-lookup-add-nfsl-and-linkx-fs-types.patch
+Patch534: autofs-5.0.9-amd-lookup-add-search_path-handling.patch
+Patch535: autofs-5.0.9-amd-lookup-fix-host-mount-lookup.patch
+Patch536: autofs-5.0.9-amd-lookup-fix-host-mount-naming.patch
+Patch537: autofs-5.0.9-amd-lookup-check-for-required-options-for-mounts.patch
+Patch538: autofs-5.0.9-amd-lookup-add-cdfs-fs-type.patch
+Patch539: autofs-5.0.9-amd-lookup-dont-umount-admin-mounted-external-mounts.patch
+Patch540: autofs-5.0.9-amd-lookup-skip-sss-source-for-amd-lookups.patch
+Patch541: autofs-5.0.9-amd-lookup-allow-exec-to-be-used-by-amd-maps-in-master-map.patch
+Patch542: autofs-5.0.9-amd-lookup-fix-amd-entry-not-found-at-expire.patch
+Patch543: autofs-5.0.9-amd-lookup-fix-prefix-not-set-on-mount-reconnect.patch
+Patch544: autofs-5.0.9-amd-lookup-add-REDAME-amd-maps.patch
+Patch545: autofs-5.0.9-amd-lookup-fix-autofs_use_lofs-value-in-config.patch
+Patch546: autofs-5.0.9-amd-lookup-fix-expire-of-external-mounts.patch
+Patch547: autofs-5.0.9-amd-lookup-try-to-use-external-mounts-for-real-mounts.patch
+Patch548: autofs-5.0.9-amd-lookup-add-ufs-fs-type.patch
+Patch549: autofs-5.0.9-amd-lookup-fix-old-conf-handling.patch
+Patch550: autofs-5.0.9-amd-lookup-try-to-use-external-mounts-for-nfs-mounts.patch
+Patch551: autofs-5.0.9-amd-lookup-update-changelog.patch
+
+# amd parser series (set2)
+Patch552: autofs-5.1.0-beta1-fix-wildcard-key-lookup.patch
+Patch553: autofs-5.1.0-beta1-fix-out-of-order-amd-timestamp-lookup.patch
+Patch554: autofs-5.1.0-beta1-fix-ldap-default-schema-config.patch
+Patch555: autofs-5.1.0-beta1-fix-ldap-default-master-map-name-config.patch
+Patch556: autofs-5.1.0-beta1-fix-map-format-init-in-lookup_init.patch
+Patch557: autofs-5.1.0-beta1-fix-incorrect-max-key-length-in-defaults-get_hash.patch
+Patch558: autofs-5.1.0-beta1-fix-xfn-sets-incorrect-lexer-state.patch
+Patch559: autofs-5.1.0-beta1-fix-old-style-key-lookup.patch
+Patch560: autofs-5.1.0-beta1-fix-expire-when-server-not-responding.patch
+Patch561: autofs-5.1.0-beta1-fix-ldap_uri-config-update.patch
+Patch562: autofs-5.1.0-beta1-fix-typo-in-conf_load_autofs_defaults.patch
+Patch563: autofs-5.1.0-beta1-fix-hash-on-config-option-add-and-delete.patch
+Patch564: autofs-5.1.0-beta1-add-plus-to-path-match-pattern.patch
+Patch565: autofs-5.1.0-beta1-fix-multi-entry-ldap-option-handling.patch
+Patch566: autofs-5.1.0-beta1-cleanup-options-in-amd_parse-c.patch
+Patch567: autofs-5.1.0-beta1-allow-empty-value-for-some-map-options.patch
+Patch568: autofs-5.1.0-beta1-allow-empty-value-in-macro-selectors.patch
+
+Patch600: autofs-5.1.0-add-serialization-to-sasl-init.patch
+Patch601: autofs-5.1.0-dont-allocate-dev_ctl_ops-too-early.patch
+Patch602: autofs-5.1.0-fix-incorrect-round-robin-host-detection.patch
+Patch603: autofs-5.0.9-fix-race-accessing-qdn-in-get_query_dn.patch
+
+# Coverity motivated fixes, mainly for the new amd parser code
+Patch604: autofs-5.1.0-fix-leak-in-cache_push_mapent.patch
+Patch605: autofs-5.1.0-fix-config-entry-read-buffer-not-checked.patch
+Patch606: autofs-5.1.0-fix-FILE-pointer-check-in-defaults_read_config.patch
+Patch607: autofs-5.1.0-fix-memory-leak-in-conf_amd_get_log_options.patch
+Patch608: autofs-5.1.0-fix-signed-comparison-in-inet_fill_net.patch
+Patch609: autofs-5.1.0-fix-buffer-size-checks-in-get_network_proximity.patch
+Patch610: autofs-5.1.0-fix-leak-in-get_network_proximity.patch
+Patch611: autofs-5.1.0-fix-buffer-size-checks-in-merge_options.patch
+Patch612: autofs-5.1.0-check-amd-lex-buffer-len-before-copy.patch
+Patch613: autofs-5.1.0-add-return-check-in-ldap-check_map_indirect.patch
+Patch614: autofs-5.1.0-check-host-macro-is-set-before-use.patch
+Patch615: autofs-5.1.0-check-options-length-before-use-in-parse_amd_c.patch
+Patch616: autofs-5.1.0-fix-some-out-of-order-evaluations-in-parse_amd_c.patch
+Patch617: autofs-5.1.0-fix-copy-and-paste-error-in-dup_defaults_entry.patch
+Patch618: autofs-5.1.0-fix-leak-in-parse_mount.patch
+Patch619: autofs-5.1.0-add-mutex-call-return-check-in-defaults_c.patch
+
+# more amd format map fixes
+Patch620: autofs-5.1.0-force-disable-browse-mode-for-amd-format-maps.patch
+Patch621: autofs-5.1.0-fix-hosts-map-options-check-in-lookup_amd_instance.patch
+
+Patch622: autofs-5.1.0-fix-mem-leak-in-create_client.patch
+Patch623: autofs-5.1.0-fix-memory-leak-in-get_exports.patch
+
+Patch624: autofs-5.1.0-fix-memory-leak-in-get_defaults_entry.patch
+Patch625: autofs-5.1.0-fix-out-of-order-clearing-of-options-buffer.patch
+Patch626: autofs-5.1.0-fix-reset-amd-lexer-scan-buffer.patch
+Patch627: autofs-5.1.0-ignore-multiple-commas-in-options-strings.patch
+
+Patch628: autofs-5.1.0-clarify-multiple-mounts-description.patch
+Patch629: autofs-5.1.0-update-man-page-autofs-8-for-systemd.patch
+Patch630: autofs-5.1.0-fix-fix-master-map-type-check.patch
+Patch631: autofs-5.1.0-fix-typo-in-update_hosts_mounts.patch
+Patch632: autofs-5.1.0-fix-hosts-map-update-on-reload.patch
+
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -121,7 +280,6 @@ BuildRequires: systemd-units
 BuildRequires: autoconf, hesiod-devel, openldap-devel, bison, flex, libxml2-devel, cyrus-sasl-devel, openssl-devel module-init-tools util-linux nfs-utils e2fsprogs libtirpc-devel
 BuildRequires: libsss_autofs
 Conflicts: cyrus-sasl-lib < 2.1.23-9
-Requires: kernel >= 2.6.17
 Requires: bash coreutils sed gawk textutils sh-utils grep module-init-tools /bin/ps
 %if %{with_systemd}
 Requires(post): systemd-sysv
@@ -272,6 +430,158 @@ echo %{version}-%{release} > .version
 %patch99 -p1
 %patch100 -p1
 %patch101 -p1
+%patch102 -p1
+%patch103 -p1
+%patch104 -p1
+%patch105 -p1
+%patch106 -p1
+%patch107 -p1
+
+# pre-patches for amd parser series.
+%patch400 -p1
+%patch401 -p1
+%patch402 -p1
+%patch403 -p1
+%patch404 -p1
+%patch405 -p1
+%patch406 -p1
+%patch407 -p1
+%patch408 -p1
+%patch409 -p1
+%patch410 -p1
+%patch411 -p1
+%patch412 -p1
+%patch413 -p1
+%patch414 -p1
+%patch415 -p1
+%patch416 -p1
+%patch417 -p1
+%patch418 -p1
+%patch419 -p1
+%patch420 -p1
+%patch421 -p1
+%patch422 -p1
+%patch423 -p1
+%patch424 -p1
+%patch425 -p1
+%patch426 -p1
+%patch427 -p1
+%patch428 -p1
+%patch429 -p1
+%patch430 -p1
+%patch431 -p1
+%patch432 -p1
+%patch433 -p1
+%patch434 -p1
+%patch435 -p1
+
+# amd parser series (set1)
+%patch500 -p1
+%patch501 -p1
+%patch502 -p1
+%patch503 -p1
+%patch504 -p1
+%patch505 -p1
+%patch506 -p1
+%patch507 -p1
+%patch508 -p1
+%patch509 -p1
+%patch510 -p1
+%patch511 -p1
+%patch512 -p1
+%patch513 -p1
+%patch514 -p1
+%patch515 -p1
+%patch516 -p1
+%patch517 -p1
+%patch518 -p1
+%patch519 -p1
+%patch520 -p1
+%patch521 -p1
+%patch522 -p1
+%patch523 -p1
+%patch524 -p1
+%patch525 -p1
+%patch526 -p1
+%patch527 -p1
+%patch528 -p1
+%patch529 -p1
+%patch530 -p1
+%patch531 -p1
+%patch532 -p1
+%patch533 -p1
+%patch534 -p1
+%patch535 -p1
+%patch536 -p1
+%patch537 -p1
+%patch538 -p1
+%patch539 -p1
+%patch540 -p1
+%patch541 -p1
+%patch542 -p1
+%patch543 -p1
+%patch544 -p1
+%patch545 -p1
+%patch546 -p1
+%patch547 -p1
+%patch548 -p1
+%patch549 -p1
+%patch550 -p1
+%patch551 -p1
+
+# amd parser series (set2)
+%patch552 -p1
+%patch553 -p1
+%patch554 -p1
+%patch555 -p1
+%patch556 -p1
+%patch557 -p1
+%patch558 -p1
+%patch559 -p1
+%patch560 -p1
+%patch561 -p1
+%patch562 -p1
+%patch563 -p1
+%patch564 -p1
+%patch565 -p1
+%patch566 -p1
+%patch567 -p1
+%patch568 -p1
+
+%patch600 -p1
+%patch601 -p1
+%patch602 -p1
+%patch603 -p1
+%patch604 -p1
+%patch605 -p1
+%patch606 -p1
+%patch607 -p1
+%patch608 -p1
+%patch609 -p1
+%patch610 -p1
+%patch611 -p1
+%patch612 -p1
+%patch613 -p1
+%patch614 -p1
+%patch615 -p1
+%patch616 -p1
+%patch617 -p1
+%patch618 -p1
+%patch619 -p1
+%patch620 -p1
+%patch621 -p1
+%patch622 -p1
+%patch623 -p1
+%patch624 -p1
+%patch625 -p1
+%patch626 -p1
+%patch627 -p1
+
+%patch628 -p1
+%patch629 -p1
+%patch630 -p1
+%patch631 -p1
+%patch632 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -304,6 +614,7 @@ install -m 644 redhat/autofs.service $RPM_BUILD_ROOT%{unitdir}/autofs.service
 install -m 755 redhat/autofs.init $RPM_BUILD_ROOT%{_initrddir}/autofs
 %define init_file_name /etc/rc.d/init.d/autofs
 %endif
+install -m 644 redhat/autofs.conf $RPM_BUILD_ROOT/etc/autofs.conf
 install -m 644 redhat/autofs.sysconfig $RPM_BUILD_ROOT/etc/sysconfig/autofs
 
 %clean
@@ -355,6 +666,7 @@ fi
 %config(noreplace,missingok) /etc/auto.misc
 %config(noreplace,missingok) /etc/auto.net
 %config(noreplace,missingok) /etc/auto.smb
+%config(noreplace) /etc/autofs.conf
 %config(noreplace) /etc/sysconfig/autofs
 %config(noreplace) /etc/autofs_ldap_auth.conf
 %{_sbindir}/automount
@@ -363,6 +675,65 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Fri Dec 19 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-48
+- bz1164957 - The default installed autofs.conf doesn't have default nfs
+  protocol set to 4
+  - add missing line to copy RedHat customized config to spec file.
+- Resolves: rhbz#1164957
+
+* Tue Oct 28 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-47
+- bz1156662 - autofs /net maps do not refresh list of shares exported on
+  the NFS server
+  - fix typo in update_hosts_mounts().
+  - fix hosts map update on reload.
+- Resolves: rhbz#1156662
+
+* Fri Oct 17 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-46
+- bz1153414 - autofs-5.0.5-109 with upgrade to RHEL 6.6 no longer recognizes
+  +yp: in auto.master
+  - fix fix master map type check.
+- Resolves: rhbz#1153414
+
+* Wed Oct 15 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-45
+- bz1152862 - autofs shouldn't have kernel as a dependency
+  - remove an ancient kernel Requires.
+- Resolves: rhbz#1152862
+
+* Tue Oct 7 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-44
+- bz1099800 - man page of /etc/init.d/autofs: /usr/share/man/man8/autofs.8.gz
+  is not needed in RHEL-7
+  - update man page autofs(8) for systemd
+- Resolves: rhbz#1099800
+
+* Thu Sep 25 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-43
+- bz1066772 - Clarify autofs(5) man page sections "Multiple Mounts" and
+  "Replicated Server"
+  - clarify multiple mounts description.
+- Resolves: rhbz#1066772
+
+* Mon Sep 22 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-42
+- bz1116184 - RFE: RHEL7: Add am-utils RPM or equivalent am-utils functionality
+  to other packages
+  - add amd map format parser.
+- bz1132236 - Memory leak in get_exports
+  - fix memory leak in create_client().
+  - fix memory leak in get_exports().
+- bz1135158 - double free or corruption (fasttop) causes abort in ldap_int_tls_destroy
+  - fix deadlock in init_ldap_connection().
+  - extend libldap serialization.
+- Resolves: rhbz#1116184 rhbz#1132236 rhbz#1135158
+
+* Mon Aug 25 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-41
+- bz1094661 - autofs can ghost non-existent map entries given the right timing
+  - fix negative status being reset on map read.
+  - fix fix negative status being reset on map read.
+  - check for non existent negative entries in lookup_ghost().
+- bz1124389 - autofs-5.0.5-88.el6 breaks maps that have a -v in the options
+  - allow use of hosts map in maps (dependent patch).
+  - fix options compare.
+  - fix fix options compare.
+- Resolves: rhbz#1094661 rhbz#1124389
+
 * Wed Feb 19 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-40
 - bz1063139 - autofs regression test failure.
   - fix fix ipv6 libtirpc getport.
