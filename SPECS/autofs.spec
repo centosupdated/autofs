@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 48%{?dist}
+Release: 54%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -272,6 +272,30 @@ Patch629: autofs-5.1.0-update-man-page-autofs-8-for-systemd.patch
 Patch630: autofs-5.1.0-fix-fix-master-map-type-check.patch
 Patch631: autofs-5.1.0-fix-typo-in-update_hosts_mounts.patch
 Patch632: autofs-5.1.0-fix-hosts-map-update-on-reload.patch
+Patch633: autofs-5.1.0-make-negative-cache-update-consistent-for-all-lookup-modules.patch
+Patch634: autofs-5.1.0-ensure-negative-cache-isnt-updated-on-remount.patch
+Patch635: autofs-5.1.0-dont-add-wildcard-to-negative-cache.patch
+Patch636: autofs-5.1.0-add-a-prefix-to-program-map-stdvars.patch
+Patch637: autofs-5.1.0-add-config-option-to-force-use-of-program-map-stdvars.patch
+Patch638: autofs-5.1.0-fix-incorrect-check-in-parse_mount.patch
+Patch639: autofs-5.1.0-handle-duplicates-in-multi-mounts.patch
+Patch640: autofs-5.1.0-fix-macro-usage-in-lookup_program_c.patch
+Patch641: autofs-5.1.0-remove-unused-offset-handling-code.patch
+Patch642: autofs-5.1.0-fix-mount-as-you-go-offset-selection.patch
+
+Patch643: autofs-5.1.0-init-qdn-before-use.patch
+Patch644: autofs-5.1.1-fix-left-mount-count-return.patch
+Patch645: autofs-5.1.1-fix-return-handling-in-sss-lookup-module.patch
+Patch646: autofs-5.1.1-move-query-dn-calculation-from-do_bind-to-do_connect.patch
+Patch647: autofs-5.1.1-make-do_connect-return-a-status.patch
+Patch648: autofs-5.1.1-make-connect_to_server-return-a-status.patch
+Patch649: autofs-5.1.1-make-find_dc_server-return-a-status.patch
+Patch650: autofs-5.1.1-make-find_server-return-a-status.patch
+Patch651: autofs-5.1.1-fix-return-handling-of-do_reconnect-in-ldap-module.patch
+Patch652: autofs-5.1.1-fix-direct-mount-stale-instance-flag-reset.patch
+Patch653: autofs-5.1.1-fix-direct-map-expire-not-set-for-initial-empty-map.patch
+Patch654: autofs-5.1.1-update-map_hash_table_size-description.patch
+Patch655: autofs-5.1.1-fix-out-of-order-call-in-program-map-lookup.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
@@ -582,6 +606,30 @@ echo %{version}-%{release} > .version
 %patch630 -p1
 %patch631 -p1
 %patch632 -p1
+%patch633 -p1
+%patch634 -p1
+%patch635 -p1
+%patch636 -p1
+%patch637 -p1
+%patch638 -p1
+%patch639 -p1
+%patch640 -p1
+%patch641 -p1
+%patch642 -p1
+
+%patch643 -p1
+%patch644 -p1
+%patch645 -p1
+%patch646 -p1
+%patch647 -p1
+%patch648 -p1
+%patch649 -p1
+%patch650 -p1
+%patch651 -p1
+%patch652 -p1
+%patch653 -p1
+%patch654 -p1
+%patch655 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -675,6 +723,64 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Thu Sep 17 2015 Ian Kent <ikent@redhat.com> - 1:5.0.7-54
+- bz1263508 - Heavy program map usage can lead to a hang
+  - fix out of order call in program map lookup.
+- Resolves: rhbz#1263508
+
+* Tue Jul 7  2015 Ian Kent <ikent@redhat.com> - 1:5.0.7-53
+- bz1238573 - RFE: autofs MAP_HASH_TABLE_SIZE description
+  - update map_hash_table_size description.
+- Resolves: rhbz#1238573
+
+* Thu Jul 2  2015 Ian Kent <ikent@redhat.com> - 1:5.0.7-52
+- bz1233069 - Direct map does not expire if map is initially empty
+  - update patch to fix expiry problem.
+- Related: rhbz#1233069
+
+* Tue Jun 23 2015 Ian Kent <ikent@redhat.com> - 1:5.0.7-51
+- bz1233065 - 'service autofs reload' does not reloads new mounts only
+  when 'sss' or 'ldap' is used in '/etc/nsswitch.conf' file
+  - init qdn before use in get_query_dn().
+  - fix left mount count return from umount_multi_triggers().
+  - fix return handling in sss lookup module.
+  - move query dn calculation from do_bind() to do_connect().
+  - make do_connect() return a status.
+  - make connect_to_server() return a status.
+  - make find_dc_server() return a status.
+  - make find_server() return a status.
+  - fix return handling of do_reconnect() in ldap module.
+- bz1233067 - autofs is performing excessive direct mount map re-reads
+  - fix direct mount stale instance flag reset.
+- bz1233069 - Direct map does not expire if map is initially empty
+  - fix direct map expire not set for initial empty map.
+- Resolves: rhbz#1233065 rhbz#1233067 rhbz#1233069
+
+* Tue May 26 2015 Ian Kent <ikent@redhat.com> - 1:5.0.7-50
+- bz1218045 - Similar but unrelated NFS exports block proper mounting of
+  "parent" mount point
+  - remove unused offset handling code.
+  - fix mount as you go offset selection.
+- Resolves: rhbz#1218045
+
+* Mon May 25 2015 Ian Kent <ikent@redhat.com> - 1:5.0.7-49
+- bz1166457 - Autofs unable to mount indirect after attempt to mount wildcard
+  - make negative cache update consistent for all lookup modules.
+  - ensure negative cache isn't updated on remount.
+  - dont add wildcard to negative cache.
+- bz1162041 - priv escalation via interpreter load path for program based
+  automount maps
+  - add a prefix to program map stdvars.
+  - add config option to force use of program map stdvars.
+- bz1161474 - automount segment fault in parse_sun.so for negative parser tests
+  - fix incorrect check in parse_mount().
+- bz1205600 - Autofs stopped mounting /net/hostname/mounts after seeing duplicate
+  exports in the NFS server
+  - handle duplicates in multi mounts.
+- bz1201582 - autofs: MAPFMT_DEFAULT is not macro in lookup_program.c
+  - fix macro usage in lookup_program.c.
+- Resolves: rhbz#1166457 rhbz#1162041 rhbz#1161474 rhbz#1205600 rhbz#1201582
+
 * Fri Dec 19 2014 Ian Kent <ikent@redhat.com> - 1:5.0.7-48
 - bz1164957 - The default installed autofs.conf doesn't have default nfs
   protocol set to 4
