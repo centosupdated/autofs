@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 54%{?dist}
+Release: 56%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -296,6 +296,62 @@ Patch652: autofs-5.1.1-fix-direct-mount-stale-instance-flag-reset.patch
 Patch653: autofs-5.1.1-fix-direct-map-expire-not-set-for-initial-empty-map.patch
 Patch654: autofs-5.1.1-update-map_hash_table_size-description.patch
 Patch655: autofs-5.1.1-fix-out-of-order-call-in-program-map-lookup.patch
+
+Patch700: autofs-5.1.0-make-service-want-network-online.patch
+Patch701: autofs-5.1.1-add-remote-fs-target-systemd-dependency.patch
+Patch702: autofs-5.0.9-revert-special-case-cifs-escapes.patch
+Patch703: autofs-5.1.0-guard-against-incorrect-umount-return.patch
+Patch704: autofs-5.1.1-fix-nameing-typo-in-autofs-conf.patch
+
+Patch705: autofs-5.1.1-always-set-direct-mounts-catatonic-at-exit.patch
+Patch706: autofs-5.1.1-log-pipe-read-errors.patch
+Patch707: autofs-5.1.1-fix-rwlock-unlock-crash.patch
+Patch708: autofs-5.1.1-fix-handle_mounts-termination-condition-check.patch
+
+# Series 1 - additional bug fixes (bug 1300500)
+Patch709: autofs-5.1.1-fix-config-old-name-lookup.patch
+Patch710: autofs-5.1.1-fix-error-handling-on-ldap-bind-fail.patch
+Patch711: autofs-5.1.0-fix-gcc5-complaints.patch
+Patch712: autofs-5.1.1-fix-fix-gcc5-complaints.patch
+
+# Series2 - add reinit method and change lookup to use reinit
+# instead of reopen (bug 1300500)
+Patch713: autofs-5.1.1-fix-missing-source-sss-in-multi-map-lookup.patch
+Patch714: autofs-5.1.1-fix-update_hosts_mounts-return.patch
+Patch715: autofs-5.1.1-move-check_nss_result-to-nsswitch_c.patch
+Patch716: autofs-5.1.1-make-open_lookup-return-nss-status.patch
+Patch717: autofs-5.1.1-fix-nsswitch-handling-when-opening-multi-map.patch
+Patch718: autofs-5.1.1-add-reinit-entry-point-to-modules.patch
+Patch719: autofs-5.1.1-implement-reinit-in-parse-modules.patch
+Patch720: autofs-5.1.1-implement-reinit-in-file-lookup-module.patch
+Patch721: autofs-5.1.1-implement-reinit-in-hesiod-lookup-module.patch
+Patch722: autofs-5.1.1-implement-reinit-in-hosts-lookup-module.patch
+Patch723: autofs-5.1.1-implement-reinit-in-ldap-lookup-module.patch
+Patch724: autofs-5.1.1-implement-reinit-in-nisplus-lookup-module.patch
+Patch725: autofs-5.1.1-implement-reinit-in-program-lookup-module.patch
+Patch726: autofs-5.1.1-implement-reinit-in-sss-lookup-module.patch
+Patch727: autofs-5.1.1-implement-reinit-in-yp-lookup-module.patch
+Patch728: autofs-5.1.1-add-type-to-struct-lookup_mod.patch
+Patch729: autofs-5.1.1-factor-out-free-multi-map-context.patch
+Patch730: autofs-5.1.1-factor-out-alloc-multi-map-context.patch
+Patch731: autofs-5.1.1-fix-map-format-check-in-nss_open_lookup-multi-map-module.patch
+Patch732: autofs-5.1.1-implement-reinit-in-multi-lookup-module.patch
+Patch733: autofs-5.1.1-change-lookup-to-use-reinit-instead-of-reopen.patch
+
+# Aditional bug fixes (bug 1300500)
+Patch734: autofs-5.1.1-fix-unbind-external-mech.patch
+Patch735: autofs-5.1.1-fix-sasl-connection-concurrancy-problem.patch
+
+# Some Coverity fixes identified for recent changes (bug 1300500)
+Patch736: autofs-5.1.1-fix-memory-leak-in-nisplus-lookup_reinit.patch
+Patch737: autofs-5.1.1-fix-memory-leak-in-ldap-do_init.patch
+Patch738: autofs-5.1.1-fix-use-after-free-in-sun-parser-parse_init.patch
+Patch739: autofs-5.1.1-fix-use-after-free-in-open_lookup.patch
+Patch740: autofs-5.1.1-fix-typo-in-autofs_sasl_bind.patch
+
+Patch741: autofs-5.1.1-add-configuration-option-to-use-hostname-in-mounts.patch
+Patch742: autofs-5.1.1-fix-use-after-free-st_queue_handler.patch
+Patch743: autofs-5.1.1-add-config-option-to-suppress-not-found-log-message.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
@@ -631,6 +687,62 @@ echo %{version}-%{release} > .version
 %patch654 -p1
 %patch655 -p1
 
+%patch700 -p1
+%patch701 -p1
+%patch702 -p1
+%patch703 -p1
+%patch704 -p1
+
+%patch705 -p1
+%patch706 -p1
+%patch707 -p1
+%patch708 -p1
+
+# Series 1 - additional bug fixes (bug 1300500)
+%patch709 -p1
+%patch710 -p1
+%patch711 -p1
+%patch712 -p1
+
+# Series2 - add reinit method and change lookup to use reinit
+# instead of reopen (bug 1300500)
+%patch713 -p1
+%patch714 -p1
+%patch715 -p1
+%patch716 -p1
+%patch717 -p1
+%patch718 -p1
+%patch719 -p1
+%patch720 -p1
+%patch721 -p1
+%patch722 -p1
+%patch723 -p1
+%patch724 -p1
+%patch725 -p1
+%patch726 -p1
+%patch727 -p1
+%patch728 -p1
+%patch729 -p1
+%patch730 -p1
+%patch731 -p1
+%patch732 -p1
+%patch733 -p1
+
+# Aditional bug fixes (bug 1300500)
+%patch734 -p1
+%patch735 -p1
+
+# Some Coverity fixes identified for recent changes (bug 1300500)
+%patch736 -p1
+%patch737 -p1
+%patch738 -p1
+%patch739 -p1
+%patch740 -p1
+
+%patch741 -p1
+%patch742 -p1
+%patch743 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking --enable-ignore-busy --with-libtirpc %{?systemd_configure_arg:}
@@ -723,6 +835,49 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Wed May 25 2016 Ian Kent <ikent@redhat.com> - 1:5.0.7-56
+- bz1327388 - Fix use-after-free in st_queue_handler
+  - fix use-after-free in st_queue_handler().
+- bz1252071 - [RFE] Disable alerting on non-existent automounts
+  - add config option to suppress not found log message.
+- Resolves: rhbz#1327388 rhbz#1252071
+
+* Tue May 17 2016 Ian Kent <ikent@redhat.com> - 1:5.0.7-55
+- bz1298115 - The autofs service fails to load maps on boot if the maps
+  are stored on a NFS mount
+  - make service want network-online.
+  - add remote-fs.target systemd dependency.
+- bz1300496 - Duplicate mounts created or leftovers in mtab
+  - revert special case cifs escapes.
+- bz1300498 - Parent directory in nested mount gets unmounted while the
+  child remains mounted
+  - guard against incorrect umount return.
+- bz1305721 - autofs.conf: Fix 'nameing' typo
+  - fix 'nameing' typo in autofs.conf.
+- bz1329869 - RHEL6.7: shutdown / reboot hangs with findmnt in a readlink
+  system call, doing path_walk and stuck in autofs4_wait
+  - always set direct mounts catatonic at exit.
+  - log pipe read errors.
+  - fix rwlock unlock crash.
+  - fix handle_mounts() termination condition check.
+- bz1300500 - double free or corruption (fasttop) causes abort in
+  ldap_int_tls_destroy
+  - fix config old name lookup.
+  - fix error handling on ldap bind fail.
+  - fix gcc5 complaints.
+  - fix fix gcc5 complaints.
+  - fix missing source sss in multi map lookup.
+  - fix update_hosts_mounts() return.
+  - change lookup to use reinit instead of reopen.
+  - fix unbind sasl external mech.
+  - fix sasl connection concurrancy problem.
+  - add some Coverity fixes identified for recent changes.
+- bz1300501 - Request to add a configuration option to force use of the map
+  entry hostname for mounts
+  - add configuration option to use fqdn in mounts
+- Resolves: rhbz#1298115 rhbz#1300496 rhbz#1300498 rhbz#1305721
+- Resolves: rhbz#1329869 rhbz#1300500 rhbz#1300501
+
 * Thu Sep 17 2015 Ian Kent <ikent@redhat.com> - 1:5.0.7-54
 - bz1263508 - Heavy program map usage can lead to a hang
   - fix out of order call in program map lookup.
