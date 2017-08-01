@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 56%{?dist}
+Release: 69%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -352,6 +352,59 @@ Patch740: autofs-5.1.1-fix-typo-in-autofs_sasl_bind.patch
 Patch741: autofs-5.1.1-add-configuration-option-to-use-hostname-in-mounts.patch
 Patch742: autofs-5.1.1-fix-use-after-free-st_queue_handler.patch
 Patch743: autofs-5.1.1-add-config-option-to-suppress-not-found-log-message.patch
+
+Patch744: autofs-5.1.2-wait-for-master-map-available-at-start.patch
+Patch745: autofs-5.1.2-add-master-read-wait-option.patch
+Patch746: autofs-5.1.2-fix-included-master-map-not-found-return.patch
+Patch747: autofs-5.1.2-dont-fail-on-master-map-read-fail-timeout.patch
+Patch748: autofs-5.1.2-set-sane-default-master-read-wait-timeout.patch
+Patch749: autofs-5.1.2-dont-return-until-after-master-map-retry-read.patch
+Patch750: autofs-5.1.2-make-lookup_nss_read_master-return-nss-status.patch
+
+Patch751: autofs-5.1.2-make-set_direct_mount_catatonic-more-general.patch
+Patch752: autofs-5.1.2-set-autofs-mounts-catatonic-at-exit.patch
+Patch753: autofs-5.1.2-check-NFS-server-availability-on-local-mount-fallback.patch
+Patch754: autofs-5.1.2-honor-last-rw-in-mount-options-when-doing-a-bind-mount.patch
+Patch755: autofs-5.1.2-update-and-add-README-for-old-autofs-schema.patch
+
+# Bug 1367576 - amd mounts browse mode
+Patch760: autofs-5.1.2-fix-short-memory-allocation-in-lookup_amd_instance.patch
+Patch761: autofs-5.1.2-fix-count_mounts-function.patch
+Patch762: autofs-5.1.2-fix-argc-off-by-one-in-mount_autofs_c.patch
+Patch763: autofs-5.1.2-fix-_strncmp-usage.patch
+Patch764: autofs-5.1.2-fix-typos-in-README.amd-maps.patch
+Patch765: autofs-5.1.2-add-ref-counting-to-struct-map_source.patch
+Patch766: autofs-5.1.2-add-support-for-amd-browsable-option.patch
+Patch767: autofs-5.1.2-add-function-conf_amd_get_map_name.patch
+Patch768: autofs-5.1.2-add-function-conf_amd_get_mount_paths.patch
+Patch769: autofs-5.1.2-include-amd-mount-section-mounts-in-master-mounts-list.patch
+Patch770: autofs-5.1.2-check-for-conflicting-amd-section-mounts.patch
+Patch771: autofs-5.1.2-add-function-conf_amd_get_map_options.patch
+Patch772: autofs-5.1.2-capture-cache-option-and-its-settings-during-parsing.patch
+Patch773: autofs-5.1.2-handle-map_option-cache-for-top-level-mounts.patch
+Patch774: autofs-5.1.2-handle-amd-cache-option-all-in-amd-type-auto-mounts.patch
+Patch775: autofs-5.1.2-fix-bogus-check-in-expire_cleanup.patch
+Patch776: autofs-5.1.2-delay-submount-exit-for-amd-submounts.patch
+
+Patch777: autofs-5.1.2-add-the-mount-requestor-s-pid-to-pending_args.patch
+Patch778: autofs-5.1.2-create-thread-local-ID-for-mount-attempts.patch
+Patch779: autofs-5.1.2-log-functions-to-prefix-messages-with-attempt_id-if-available.patch
+Patch780: autofs-5.1.2-factor-out-set-thread-mount-request-log-id.patch
+Patch781: autofs-5.1.2-add-config-option-to-use-mount-request-log-id.patch
+
+Patch782: autofs-5.1.2-work-around-sss-startup-delay.patch
+Patch783: autofs-5.1.2-add-sss-master-map-wait-config-option.patch
+
+Patch784: autofs-5.1.2-use-autofs_point-to-store-expire-timeout-where-possibe.patch
+Patch785: autofs-5.1.2-fix-possible-NULL-derefernce.patch
+Patch786: autofs-5.1.2-fix-work-around-sss-startup-delay.patch
+
+Patch787: autofs-5.1.1-improve-scalability-of-direct-mount-path-component-creation.patch
+Patch788: autofs-5.1.2-fix-invalid-reference-in-remount_active_mount.patch
+Patch789: autofs-5.1.2-increase-worker-thread-per-thread-stack-size.patch
+Patch790: autofs-5.1.2-limit-getgrgid_r-buffer-size.patch
+Patch791: autofs-5.1.2-add-congigure-option-for-limiting-getgrgid_r-stack-usage.patch
+Patch792: autofs-5.1.3-fix-unset-tsd-group-name-handling.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
@@ -743,9 +796,66 @@ echo %{version}-%{release} > .version
 %patch742 -p1
 %patch743 -p1
 
+%patch744 -p1
+%patch745 -p1
+%patch746 -p1
+%patch747 -p1
+%patch748 -p1
+%patch749 -p1
+%patch750 -p1
+
+%patch751 -p1
+%patch752 -p1
+%patch753 -p1
+%patch754 -p1
+%patch755 -p1
+
+# Bug 1367576
+%patch760 -p1
+%patch761 -p1
+%patch762 -p1
+%patch763 -p1
+%patch764 -p1
+%patch765 -p1
+%patch766 -p1
+%patch767 -p1
+%patch768 -p1
+%patch769 -p1
+%patch770 -p1
+%patch771 -p1
+%patch772 -p1
+%patch773 -p1
+%patch774 -p1
+%patch775 -p1
+%patch776 -p1
+
+%patch777 -p1
+%patch778 -p1
+%patch779 -p1
+%patch780 -p1
+%patch781 -p1
+
+%patch782 -p1
+%patch783 -p1
+
+%patch784 -p1
+%patch785 -p1
+%patch786 -p1
+
+%patch787 -p1
+%patch788 -p1
+%patch789 -p1
+%patch790 -p1
+%patch791 -p1
+%patch792 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
-%configure --disable-mount-locking --enable-ignore-busy --with-libtirpc %{?systemd_configure_arg:}
+%configure --disable-mount-locking \
+	   --enable-ignore-busy \
+	   --with-libtirpc \
+	   --enable-limit-getgrgid-size \
+	   %{?systemd_configure_arg:}
 make initdir=%{_initrddir} DONTSTRIP=1
 
 %install
@@ -820,7 +930,7 @@ fi
 
 %files
 %defattr(-,root,root,-)
-%doc CREDITS INSTALL COPY* README* patches/* samples/ldap* samples/autofs.schema
+%doc CREDITS INSTALL COPY* README* patches/* samples/ldap* samples/autofs.schema samples/autofs.schema.new
 %config %{init_file_name}
 %config(noreplace,missingok) /etc/auto.master
 %config(noreplace,missingok) /etc/auto.misc
@@ -835,6 +945,115 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Fri Jun 2 2017 Ian Kent <ikent@redhat.com> - 5.0.7-69
+- bz1435736 - autofs fails with kernel: automount[3386]:
+    segfault at 7f3fb7595ca8 ip 00007f3fb61e353a sp 00007f3fb7595cb0
+    error 6 in libc-2.17.so[7f3fb60b7000+1b6000]
+  - fix a couple of covarity warning resulting in group name handling change.
+- Related: rhbz#1435736
+
+* Fri Jun 2 2017 Ian Kent <ikent@redhat.com> - 5.0.7-68
+- bz1435736 - autofs fails with kernel: automount[3386]:
+    segfault at 7f3fb7595ca8 ip 00007f3fb61e353a sp 00007f3fb7595cb0
+    error 6 in libc-2.17.so[7f3fb60b7000+1b6000]
+  - fix unset tsd group name handling.
+- Related: rhbz#1435736
+
+* Fri May 05 2017 Ian Kent <ikent@redhat.com> - 5.0.7-66
+- bz1435736 - autofs fails with kernel: automount[3386]:
+    segfault at 7f3fb7595ca8 ip 00007f3fb61e353a sp 00007f3fb7595cb0
+    error 6 in libc-2.17.so[7f3fb60b7000+1b6000]
+  - increase worker thread per-thread stack size.
+  - limit getgrgid_r() buffer size.
+  - add congigure option for limiting getgrgid_r() stack usage.
+  - use above option to limit getgrgid_r() stack usage with configure.
+- Resolves: rhbz#1435736
+
+* Mon Apr 24 2017 Ian Kent <ikent@redhat.com> - 5.0.7-65
+- bz1367576 - [RFE] Add browsing support into autofs for AMD format maps
+  - fix invalid reference in remount_active_mount().
+- Related: rhbz#1367576
+
+* Mon Apr 17 2017 Ian Kent <ikent@redhat.com> - 5.0.7-64
+- bz1440769 - autofs is facing scalability issues
+  - improve scalability of direct mount path component creation.
+- Resolves: rhbz#1440769
+
+* Thu Mar 30 2017 Ian Kent <ikent@redhat.com> - 5.0.7-63
+- bz1101782 - autofs configured with sssd is not finding any maps
+  - fix work around sss startup delay.
+- bz1367576 - [RFE] Add browsing support into autofs for AMD format maps
+  - fix possible NULL derefernce.
+- Related: rhbz#1101782 rhbz#1367576
+
+* Mon Mar 27 2017 Ian Kent <ikent@redhat.com> - 5.0.7-62
+- bz1367576 - [RFE] Add browsing support into autofs for AMD format maps
+  - use autofs_point to store expire timeout where possibe.
+- Related: rhbz#1367576
+
+* Mon Mar 20 2017 Ian Kent <ikent@redhat.com> - 5.0.7-61
+- bz1101782 - autofs configured with sssd is not finding any maps
+  - work around sss startup delay.
+  - add sss master map wait config option (wait initially 0, disabled).
+- Resolves: rhbz#1101782
+
+* Mon Mar 20 2017 Ian Kent <ikent@redhat.com> - 5.0.7-60
+ - bz1382093 - Improve logging in autofs
+   - add the mount requestor's pid to pending_args.
+   - create thread-local ID for mount attempts.
+   - log functions to prefix messages with attempt_id if available.
+   - factor out set_thread_mount_request_log_id().
+   - add config option to use mount request log id.
+- Resolves: rhbz#1382093
+
+* Wed Mar 15 2017 Ian Kent <ikent@redhat.com> - 5.0.7-59
+- bz1383910 - Incorrect autofs.schema
+  - update and add README for old autofs schema
+- bz1367576 - [RFE] Add browsing support into autofs for AMD format maps
+  - fix short memory allocation in lookup_amd_instance().
+  - fix count_mounts() function.
+  - fix argc off by one in mount_autofs.c.
+  - fix _strncmp() usage.
+  - fix typos in README.amd-maps.
+  - add ref counting to struct map_source.
+  - add support for amd browsable option.
+  - add function conf_amd_get_map_name().
+  - add function conf_amd_get_mount_paths().
+  - include amd mount section mounts in master mounts list.
+  - check for conflicting amd section mounts.
+  - add function conf_amd_get_map_options().
+  - capture cache option and its settings during parsing.
+  - handle map_option cache for top level mounts.
+  - handle amd cache option all in amd type auto mounts.
+  - fix bogus check in expire_cleanup().
+  - delay submount exit for amd submounts.
+- Resolves: rhbz#1383910 rhbz#1367576
+
+* Wed Mar 01 2017 Ian Kent <ikent@redhat.com> - 5.0.7-58
+- bz1420584 - RHEL7.3: shutdown / reboot hangs with findmnt in a readlink
+  system call, doing path_walk and stuck in autofs4_wait
+  - make set_direct_mount_catatonic() more general.
+  - set autofs mounts catatonic at exit.
+- bz1396403 - Trying to access a non-existent directory using automount
+  results in 4 minute hang as not checking the local mount availability
+  - check NFS server availability on local mount fallback.
+- bz1399796 - local nfs share being bind-mounted by autofs is mounted
+  read-only even when marked rw in its map
+  - honor last rw in mount options when doing a bind mount.
+- Resolves: rhbz#1420584 rhbz#1396403 rhbz#1399796
+
+* Sat Feb 04 2017 Ian Kent <ikent@redhat.com> - 5.0.7-57
+- bz1383194 - On every system boot automount needs a restart to access
+  NIS map
+  - wait for master map available at start.
+  - add master read wait option.
+  - fix included master map not found return.
+  - dont exit on master map read fail timeout.
+  - set sane default master read wait timeout.
+  - don't return until after master map retry read.
+  - make lookup_nss_read_master() return nss status.
+- Resolves: rhbz#1383194
+
 * Wed May 25 2016 Ian Kent <ikent@redhat.com> - 1:5.0.7-56
 - bz1327388 - Fix use-after-free in st_queue_handler
   - fix use-after-free in st_queue_handler().
