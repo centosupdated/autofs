@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 69%{?dist}
+Release: 70%{?dist}.1
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -405,6 +405,12 @@ Patch789: autofs-5.1.2-increase-worker-thread-per-thread-stack-size.patch
 Patch790: autofs-5.1.2-limit-getgrgid_r-buffer-size.patch
 Patch791: autofs-5.1.2-add-congigure-option-for-limiting-getgrgid_r-stack-usage.patch
 Patch792: autofs-5.1.3-fix-unset-tsd-group-name-handling.patch
+
+Patch793: autofs-5.1.3-revert-fix-argc-off-by-one-in-mount_autofs_c.patch
+Patch794: autofs-5.1.3-allow-dot-in-OPTIONSTR-value-lexer-pattern.patch
+Patch795: autofs-5.1.3-handle-additional-nfs-versions-in-mount_nfs_c.patch
+
+Patch800: autofs-5.1.3-reset-master-map-list-on-startup-retry.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
@@ -849,6 +855,12 @@ echo %{version}-%{release} > .version
 %patch791 -p1
 %patch792 -p1
 
+%patch793 -p1
+%patch794 -p1
+%patch795 -p1
+
+%patch800 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking \
@@ -945,6 +957,21 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Thu Oct 19 2017 Ian Kent <ikent@redhat.com> - 5.0.7-70.el7_4.1
+- bz1515311 - Automount cannot access host shares after a reboot [rhel-7.4.z]
+  - reset master map list on startup retry.
+- Resolves: rhbz#1515311
+
+* Thu Oct 19 2017 Ian Kent <ikent@redhat.com> - 5.0.7-70.el7_4
+- bz1503945 - autofs option parsing for maps with fstype=autofs no longer
+  works [rhel-7.4.z]
+  - revert fix argc off by one in mount_autofs.c.
+- bz1503946 - autofs map entry options field does not accept dot character
+  [rhel-7.4.z]
+  - allow dot in OPTIONSTR value lexer pattern.
+  - handle additional nfs versions in mount_nfs.c.
+- Resolves: rhbz#1503945 rhbz#1503946
+
 * Fri Jun 2 2017 Ian Kent <ikent@redhat.com> - 5.0.7-69
 - bz1435736 - autofs fails with kernel: automount[3386]:
     segfault at 7f3fb7595ca8 ip 00007f3fb61e353a sp 00007f3fb7595cb0
