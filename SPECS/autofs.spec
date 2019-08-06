@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 99%{?dist}
+Release: 106%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -472,6 +472,27 @@ Patch851: autofs-5.1.4-set-bind-mount-as-propagation-slave.patch
 Patch852: autofs-5.1.4-add-master-map-pseudo-options-for-mount-propagation.patch
 Patch853: autofs-5.1.4-fix-amd-parser-opts-option-handling.patch
 Patch854: autofs-5.1.4-fix-incorrect-locking-in-sss-lookup.patch
+
+Patch855: autofs-5.1.4-add-NULL-check-in-prepare_attempt_prefix.patch
+Patch856: autofs-5.1.4-update-build-info-with-systemd.patch
+Patch857: autofs-5.1.4-use-flags-for-startup-boolean-options.patch
+Patch858: autofs-5.1.4-move-close-stdio-descriptors-to-become_daemon.patch
+Patch859: autofs-5.1.4-add-systemd-service-command-line-option.patch
+
+Patch860: autofs-5.1.5-add-strictexpire-mount-option.patch
+Patch861: autofs-5.1.5-add-NULL-check-for-get_addr_string-return.patch
+Patch862: autofs-5.1.5-use-malloc-in-spawn_c.patch
+Patch863: autofs-5.1.5-add-mount_verbose-configuration-option.patch
+Patch864: autofs-5.1.5-optionally-log-mount-requestor-process-info.patch
+Patch865: autofs-5.1.5-log-mount-call-arguments-if-mount_verbose-is-set.patch
+
+Patch866: autofs-5.1.5-openssl-workaround.patch
+Patch867: autofs-5.1.3-document-ghost-option-in-auto_master-man-page.patch
+Patch868: autofs-5.1.5-make-expire-remaining-log-level-debug.patch
+Patch869: autofs-5.1.3-workaround-getaddrinfo-ai_canonname-bug.patch
+Patch870: autofs-5.1.4-improve-hostname-lookup-error-logging.patch
+Patch871: autofs-5.1.5-allow-period-following-macro-in-selector-value.patch
+Patch872: autofs-5.1.5-fix-macro-expansion-in-selector-values.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
@@ -984,6 +1005,27 @@ echo %{version}-%{release} > .version
 %patch853 -p1
 %patch854 -p1
 
+%patch855 -p1
+%patch856 -p1
+%patch857 -p1
+%patch858 -p1
+%patch859 -p1
+
+%patch860 -p1
+%patch861 -p1
+%patch862 -p1
+%patch863 -p1
+%patch864 -p1
+%patch865 -p1
+
+%patch866 -p1
+%patch867 -p1
+%patch868 -p1
+%patch869 -p1
+%patch870 -p1
+%patch871 -p1
+%patch872 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking \
@@ -1080,6 +1122,53 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Thu Mar 07 2019 Ian Kent <ikent@redhat.com> - 5.0.7-106
+- bz1685804 - autofs doesn't expand macros in amd map selectors
+  - workaround getaddrinfo(3) ai_canonname bug.
+  - improve hostname lookup error logging.
+  - allow period following macro in selector value.
+  - fix macro expansion in selector values.
+- Resolves: rhbz#1685804
+
+* Tue Mar 05 2019 Ian Kent <ikent@redhat.com> - 5.0.7-105
+- bz1680582 - Sanitize autofs logging
+  - make expire remaining log level debug.
+- Resolves: rhbz#1680582
+
+* Tue Mar 05 2019 Ian Kent <ikent@redhat.com> - 5.0.7-104
+- bz1442063 - Parameter ghost not documented in the man pages
+  - document ghost option in auto.master man page.
+- Resolves: rhbz#1442063
+
+* Mon Feb 18 2019 Ian Kent <ikent@redhat.com> - 5.0.7-103
+- bz1644933 - Segmentation fault in err_string_data_LHASH_COMP
+  - openssl workaround.
+- Resolves: rhbz#1644933
+
+* Mon Feb 04 2019 Ian Kent <ikent@redhat.com> - 5.0.7-102
+- bz1644910 - [RFE] Enable additional logging information for autofs
+  - add NULL check for get_addr_string() return.
+  - use malloc(3) in spawn.c.
+  - add mount_verbose configuration option.
+  - optionally log mount requestor process info.
+  - log mount call arguments if mount_verbose is set.
+- Resolves: rhbz#1644910
+
+* Tue Jan 22 2019 Ian Kent <ikent@redhat.com> - 5.0.7-101
+- bz1640448 - path_resolution on an autofs managed path resets the timer. Can
+  this be made configurable?
+  - support strictexpire mount option.
+- Resolves: rhbz#1640448
+
+* Tue Dec 11 2018 Ian Kent <ikent@redhat.com> - 5.0.7-100
+- bz1599516 - [autofs] The log no longer print PID of automount process
+  - add NULL check in prepare_attempt_prefix().
+  - update build info with systemd.
+  - use flags for startup boolean options.
+  - move close stdio descriptors to become_daemon().
+  - add systemd service command line option.
+- Resolves: rhbz#1599516
+
 * Wed Sep 19 2018 Ian Kent <ikent@redhat.com> - 5.0.7-98
 - bz1630189 - yum update hanging while restarting autofs
   - fix incorrect locking in sss lookup.
