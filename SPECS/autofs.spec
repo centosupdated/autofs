@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 29%{?dist}
+Release: 35%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -52,6 +52,22 @@ Patch36: autofs-5.1.4-fix-incorrect-locking-in-sss-lookup.patch
 Patch37: autofs-5.1.4-fix-amd-parser-opts-option-handling.patch
 Patch38: autofs-5.1.4-better-handle-hesiod-support-not-built-in.patch
 Patch39: autofs-5.1.5-fix-hesiod-string-check-in-master_parse.patch
+
+Patch40: autofs-5.1.4-remove-autofs4-module-load-code.patch
+Patch41: autofs-5.1.4-add-NULL-check-in-prepare_attempt_prefix.patch
+Patch42: autofs-5.1.4-update-build-info-with-systemd.patch
+Patch43: autofs-5.1.4-use-flags-for-startup-boolean-options.patch
+Patch44: autofs-5.1.4-move-close-stdio-descriptors-to-become_daemon.patch
+Patch45: autofs-5.1.4-add-systemd-service-command-line-option.patch
+Patch46: autofs-5.1.5-add-strictexpire-mount-option.patch
+Patch47: autofs-5.1.5-add-NULL-check-for-get_addr_string-return.patch
+Patch48: autofs-5.1.5-use-malloc-in-spawn_c.patch
+Patch49: autofs-5.1.5-add-mount_verbose-configuration-option.patch
+Patch50: autofs-5.1.5-optionally-log-mount-requestor-process-info.patch
+Patch51: autofs-5.1.5-log-mount-call-arguments-if-mount_verbose-is-set.patch
+Patch52: autofs-5.1.5-make-expire-remaining-log-level-debug.patch
+Patch53: autofs-5.1.5-allow-period-following-macro-in-selector-value.patch
+Patch54: autofs-5.1.5-fix-macro-expansion-in-selector-values.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -152,6 +168,22 @@ echo %{version}-%{release} > .version
 %patch38 -p1
 %patch39 -p1
 
+%patch40 -p1
+%patch41 -p1
+%patch42 -p1
+%patch43 -p1
+%patch44 -p1
+%patch45 -p1
+%patch46 -p1
+%patch47 -p1
+%patch48 -p1
+%patch49 -p1
+%patch50 -p1
+%patch51 -p1
+%patch52 -p1
+%patch53 -p1
+%patch54 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking --enable-ignore-busy --with-libtirpc --without-hesiod %{?systemd_configure_arg:}
@@ -245,6 +277,49 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Thu Jun 13 2019 Ian Kent <ikent@redhat.com> - 5.1.4-35
+- bz1681956 - autofs changes blocked until gating tests are added
+  - correct test name in gating.yaml.
+- Related: rhbz#1681956
+
+* Thu Jun 13 2019 Ian Kent <ikent@redhat.com> - 5.1.4-34
+- bz1681956 - autofs changes blocked until gating tests are added
+  - add gating.yaml for manual gate testing.
+- Related: rhbz#1681956
+
+* Tue May 21 2019 Ian Kent <ikent@redhat.com> - 5.1.4-33
+- bz1689466 - Sanitize autofs logging
+  - make expire remaining log level debug.
+- bz1685805 - autofs doesn't expand macros in amd map selectors
+  - allow period following macro in selector value.
+  - fix macro expansion in selector values.
+- Resolves: rhbz#1689466 rhbz#1685805
+
+* Mon Apr 29 2019 Ian Kent <ikent@redhat.com> - 5.1.4-32
+- bz1703876 - [RFE] Enable additional logging information for autofs
+  - add NULL check for get_addr_string() return.
+  - use malloc(3) in spawn.c.
+  - add mount_verbose configuration option.
+  - optionally log mount requestor process info.
+  - log mount call arguments if mount_verbose is set.
+- Resolves: rhbz#1703876
+
+* Mon Apr 29 2019 Ian Kent <ikent@redhat.com> - 5.1.4-31
+- bz1689467 - path_resolution on an autofs managed path resets the timer. Can
+  this be made configurable?
+  - support strictexpire mount option.
+- Resolves: rhbz#1689467
+
+* Tue Apr 23 2019 Ian Kent <ikent@redhat.com> - 5.1.4-30
+- bz1689469 - [autofs] The log no longer print PID of automount process
+  - remove autofs4 module load code.
+  - add NULL check in prepare_attempt_prefix().
+  - update build info with systemd.
+  - use flags for startup boolean options.
+  - move close stdio descriptors to become_daemon().
+  - add systemd service command line option.
+- Resolves: rhbz#1689469
+
 * Mon Dec 03 2018 Ian Kent <ikent@redhat.com> - 5.1.4-29
 - bz1654541 - autofs crash when parsing master map
   - fix hesiod string check in master_parse().
