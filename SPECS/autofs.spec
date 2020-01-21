@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 35%{?dist}
+Release: 38%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -68,6 +68,32 @@ Patch51: autofs-5.1.5-log-mount-call-arguments-if-mount_verbose-is-set.patch
 Patch52: autofs-5.1.5-make-expire-remaining-log-level-debug.patch
 Patch53: autofs-5.1.5-allow-period-following-macro-in-selector-value.patch
 Patch54: autofs-5.1.5-fix-macro-expansion-in-selector-values.patch
+
+Patch60: autofs-5.1.5-also-use-strictexpire-for-offsets.patch
+Patch61: autofs-5.1.4-change-expire-type-naming-to-better-reflect-usage.patch
+Patch62: autofs-5.1.5-remove-unused-function-has_fstab_option.patch
+Patch63: autofs-5.1.5-remove-unused-function-reverse_mnt_list.patch
+Patch64: autofs-5.1.5-remove-a-couple-of-old-debug-messages.patch
+Patch65: autofs-5.1.5-fix-amd-entry-memory-leak.patch
+Patch66: autofs-5.1.5-fix-unlink_mount_tree-not-umounting-mounts.patch
+Patch67: autofs-5.1.5-add-ignore-mount-option.patch
+Patch68: autofs-5.1.5-use-ignore-option-for-offset-mounts-as-well.patch
+Patch69: autofs-5.1.5-add-config-option-for-ignore-mount-option.patch
+Patch70: autofs-5.1.5-use-bit-flags-for-autofs-mount-types-in-mnt_list.patch
+Patch71: autofs-5.1.5-use-mp-instead-of-path-in-mnt_list-entries.patch
+Patch72: autofs-5.1.5-always-use-PROC_MOUNTS-to-make-mount-lists.patch
+Patch73: autofs-5.1.5-add-glibc-getmntent.patch
+Patch74: autofs-5.1.5-use-local-getmntent_r-in-table_is_mounted.patch
+Patch75: autofs-5.1.5-refactor-unlink_active_mounts-in-direct_c.patch
+Patch76: autofs-5.1.5-dont-use-tree_is_mounted-for-mounted-checks.patch
+Patch77: autofs-5.1.5-use-single-unlink_umount_tree-for-both-direct-and-indirect-mounts.patch
+Patch78: autofs-5.1.5-move-unlink_mount_tree-to-lib_mounts_c.patch
+Patch79: autofs-5.1.5-use-local_getmntent_r-for-unlink_mount_tree.patch
+Patch80: autofs-5.1.5-use-local-getmntent_r-in-get_mnt_list.patch
+Patch81: autofs-5.1.5-use-local-getmntent_r-in-tree_get_mnt_list.patch
+Patch82: autofs-5.1.5-fix-missing-initialization-of-autofs_point-flags.patch
+
+Patch83: autofs-5.1.6-update-ldap-READMEs-and-schema-definitions.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -184,6 +210,32 @@ echo %{version}-%{release} > .version
 %patch53 -p1
 %patch54 -p1
 
+%patch60 -p1
+%patch61 -p1
+%patch62 -p1
+%patch63 -p1
+%patch64 -p1
+%patch65 -p1
+%patch66 -p1
+%patch67 -p1
+%patch68 -p1
+%patch69 -p1
+%patch70 -p1
+%patch71 -p1
+%patch72 -p1
+%patch73 -p1
+%patch74 -p1
+%patch75 -p1
+%patch76 -p1
+%patch77 -p1
+%patch78 -p1
+%patch79 -p1
+%patch80 -p1
+%patch81 -p1
+%patch82 -p1
+
+%patch83 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking --enable-ignore-busy --with-libtirpc --without-hesiod %{?systemd_configure_arg:}
@@ -262,7 +314,8 @@ fi
 %{_bindir}/systemctl try-restart %{name}.service >/dev/null 2>&1 || :
 
 %files
-%doc CREDITS INSTALL COPY* README* samples/ldap* samples/autofs.schema
+%doc CREDITS INSTALL COPY* README* samples/ldap* samples/*.schema
+%doc samples/am-utils-ldap-id.txt
 %config %{init_file_name}
 %config(noreplace,missingok) /etc/auto.master
 %config(noreplace) /etc/autofs.conf
@@ -277,6 +330,44 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Mon Nov 25 2019 Ian Kent <ikent@redhat.com> - 5.1.4-38
+- bz1660145 - autofs.schema doesn't work in RHEL8
+  - update spec file doc inclusions for schema definition update.
+- Related: rhbz#1660145
+
+* Mon Nov 25 2019 Ian Kent <ikent@redhat.com> - 5.1.4-37
+- bz1660145 - autofs.schema doesn't work in RHEL8
+  - update ldap READMEs and schema definitions.
+- Resolves: rhbz#1660145
+
+* Tue Nov 12 2019 Ian Kent <ikent@redhat.com> - 5.1.4-36
+- bz1743442 - getmntent returns additional "-hosts" entries when
+  automounter is used with "hosts" map (userspace part)
+  - also use strictexpire for offsets (mounts).
+  - change expire type naming to better reflect usage.
+  - remove unused function has_fstab_option().
+  - remove unused function reverse_mnt_list().
+  - remove a couple of old debug messages.
+  - fix amd entry memory leak.
+  - fix unlink_mount_tree() not umounting mounts.
+  - add ignore mount option.
+  - use ignore option for offset mounts as well.
+  - add config option for "ignore" mount option.
+  - use bit flags for autofs mount types in mnt_list.
+  - use mp instead of path in mnt_list entries.
+  - always use PROC_MOUNTS to make mount lists.
+  - add glibc getmntent_r().
+  - use local getmntent_r in table_is_mounted().
+  - refactor unlink_active_mounts() in direct.c.
+  - don't use tree_is_mounted() for mounted checks.
+  - use single unlink_umount_tree() for both direct and indirect mounts.
+  - move unlink_mount_tree() to lib/mounts.c.
+  - use local_getmntent_r() for unlink_mount_tree().
+  - use local getmntent_r() in get_mnt_list().
+  - use local getmntent_r() in tree_make_mnt_list().
+  - fix missing initialization of autofs_point flags.
+- Resolves: rhbz#1743442
+
 * Thu Jun 13 2019 Ian Kent <ikent@redhat.com> - 5.1.4-35
 - bz1681956 - autofs changes blocked until gating tests are added
   - correct test name in gating.yaml.
