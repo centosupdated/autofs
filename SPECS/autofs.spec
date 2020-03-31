@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 106%{?dist}
+Release: 109%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -493,6 +493,31 @@ Patch869: autofs-5.1.3-workaround-getaddrinfo-ai_canonname-bug.patch
 Patch870: autofs-5.1.4-improve-hostname-lookup-error-logging.patch
 Patch871: autofs-5.1.5-allow-period-following-macro-in-selector-value.patch
 Patch872: autofs-5.1.5-fix-macro-expansion-in-selector-values.patch
+
+Patch880: autofs-5.0.9-fix-reset-flex-scan-buffer-on-init.patch
+
+# Bug 1728914
+Patch900: autofs-5.1.5-remove-unused-function-has_fstab_option.patch
+Patch901: autofs-5.1.5-remove-unused-function-reverse_mnt_list.patch
+Patch902: autofs-5.1.5-remove-a-couple-of-old-debug-messages.patch
+Patch903: autofs-5.1.5-fix-amd-entry-memory-leak.patch
+Patch904: autofs-5.1.5-fix-unlink_mount_tree-not-umounting-mounts.patch
+Patch905: autofs-5.1.5-add-ignore-mount-option.patch
+Patch906: autofs-5.1.5-use-ignore-option-for-offset-mounts-as-well.patch
+Patch907: autofs-5.1.5-add-config-option-for-ignore-mount-option.patch
+Patch908: autofs-5.1.5-use-bit-flags-for-autofs-mount-types-in-mnt_list.patch
+Patch909: autofs-5.1.5-use-mp-instead-of-path-in-mnt_list-entries.patch
+Patch910: autofs-5.1.5-always-use-PROC_MOUNTS-to-make-mount-lists.patch
+Patch911: autofs-5.1.5-add-glibc-getmntent.patch
+Patch912: autofs-5.1.5-use-local-getmntent_r-in-table_is_mounted.patch
+Patch913: autofs-5.1.5-refactor-unlink_active_mounts-in-direct_c.patch
+Patch914: autofs-5.1.5-dont-use-tree_is_mounted-for-mounted-checks.patch
+Patch915: autofs-5.1.5-use-single-unlink_umount_tree-for-both-direct-and-indirect-mounts.patch
+Patch916: autofs-5.1.5-move-unlink_mount_tree-to-lib_mounts_c.patch
+Patch917: autofs-5.1.5-use-local_getmntent_r-for-unlink_mount_tree.patch
+Patch918: autofs-5.1.5-use-local-getmntent_r-in-get_mnt_list.patch
+Patch919: autofs-5.1.5-use-local-getmntent_r-in-tree_get_mnt_list.patch
+Patch920: autofs-5.1.5-fix-missing-initialization-of-autofs_point-flags.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
@@ -1026,6 +1051,31 @@ echo %{version}-%{release} > .version
 %patch871 -p1
 %patch872 -p1
 
+%patch880 -p1
+
+# Bug 1728914
+%patch900 -p1
+%patch901 -p1
+%patch902 -p1
+%patch903 -p1
+%patch904 -p1
+%patch905 -p1
+%patch906 -p1
+%patch907 -p1
+%patch908 -p1
+%patch909 -p1
+%patch910 -p1
+%patch911 -p1
+%patch912 -p1
+%patch913 -p1
+%patch914 -p1
+%patch915 -p1
+%patch916 -p1
+%patch917 -p1
+%patch918 -p1
+%patch919 -p1
+%patch920 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking \
@@ -1122,6 +1172,43 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Tue Aug 20 2019 Ian Kent <ikent@redhat.com> - 5.0.7-109
+- bz1728914 - getmntent returns additional "-hosts" entries when
+  automounter is used with "hosts" map
+  - fix missing initialization of autofs_point flags.
+- Related: rhbz#1728914
+
+* Fri Aug 09 2019 Ian Kent <ikent@redhat.com> - 5.0.7-108
+- bz1728914 - getmntent returns additional "-hosts" entries when
+  automounter is used with "hosts" map
+  - remove unused function has_fstab_option().
+  - remove unused function reverse_mnt_list().
+  - remove a couple of old debug messages.
+  - fix amd entry memory leak.
+  - fix unlink_mount_tree() not umounting mounts.
+  - add ignore mount option.
+  - use ignore option for offset mounts as well.
+  - add config option for "ignore" mount option
+  - use bit flags for autofs mount types in mnt_list.
+  - use mp instead of path in mnt_list entries.
+  - always use PROC_MOUNTS to make mount lists.
+  - add glibc getmntent_r().
+  - use local getmntent_r in table_is_mounted().
+  - refactor unlink_active_mounts() in direct.c.
+  - don't use tree_is_mounted() for mounted checks.
+  - use single unlink_umount_tree() for both direct and indirect mounts.
+  - move unlink_mount_tree() to lib/mounts.c.
+  - use local_getmntent_r() for unlink_mount_tree().
+  - use local getmntent_r() in get_mnt_list().
+  - use local getmntent_r() in tree_make_mnt_list().
+- Resolves: rhbz#1728914
+
+* Tue Jul 30 2019 Ian Kent <ikent@redhat.com> - 5.0.7-107
+- bz1734057 - automount segfaults if a bad hosts entry is added
+  in /etc/auto.master
+  - fix reset flex scan buffer on init.
+- Resolves: rhbz#1734057
+
 * Thu Mar 07 2019 Ian Kent <ikent@redhat.com> - 5.0.7-106
 - bz1685804 - autofs doesn't expand macros in amd map selectors
   - workaround getaddrinfo(3) ai_canonname bug.
