@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 40%{?dist}
+Release: 41%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -95,6 +95,8 @@ Patch82: autofs-5.1.5-fix-missing-initialization-of-autofs_point-flags.patch
 
 Patch83: autofs-5.1.6-update-ldap-READMEs-and-schema-definitions.patch
 Patch84: autofs-5.1.6-fix-a-regression-with-map-instance-lookup.patch
+
+Patch85: autofs-5.1.6-fix-trailing-dollar-sun-entry-expansion.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -238,6 +240,8 @@ echo %{version}-%{release} > .version
 %patch83 -p1
 %patch84 -p1
 
+%patch85 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking --enable-ignore-busy --with-libtirpc --without-hesiod %{?systemd_configure_arg:}
@@ -332,6 +336,12 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Mon May 18 2020 Ian Kent <ikent@redhat.com> - 5.1.4-41
+- bz1835547 - [RHEL8]autofs cannot mount samba/cifs shares that end with a
+  dollar sign
+  - fix trailing dollar sun entry expansion.
+- Resolves: rhbz#1835547
+
 * Fri Feb 21 2020 Ian Kent <ikent@redhat.com> - 5.1.4-40
 - fix incorrect changelog entry for bug 1802251.
 - Related: rhbz#1802251
