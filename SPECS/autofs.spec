@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 109%{?dist}
+Release: 113%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -518,6 +518,9 @@ Patch917: autofs-5.1.5-use-local_getmntent_r-for-unlink_mount_tree.patch
 Patch918: autofs-5.1.5-use-local-getmntent_r-in-get_mnt_list.patch
 Patch919: autofs-5.1.5-use-local-getmntent_r-in-tree_get_mnt_list.patch
 Patch920: autofs-5.1.5-fix-missing-initialization-of-autofs_point-flags.patch
+
+Patch921: autofs-5.1.5-also-use-strictexpire-for-offsets.patch
+Patch922: autofs-5.1.6-fix-trailing-dollar-sun-entry-expansion.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
@@ -1076,6 +1079,9 @@ echo %{version}-%{release} > .version
 %patch919 -p1
 %patch920 -p1
 
+%patch921 -p1
+%patch922 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking \
@@ -1172,6 +1178,25 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Mon Mar 30 2020 Ian Kent <ikent@redhat.com> - 5.0.7-113
+- Fix changelog revision for previous 2 commits.
+- Related: rhbz#1806514 rhbz#1818664
+
+* Mon Mar 30 2020 Ian Kent <ikent@redhat.com> - 5.0.7-112
+- bz1818664 - autofs cannot mount samba/cifs shares that end with a dollar sign
+  - fix trailing dollar sun entry expansion.
+- Resolves: rhbz#1818664
+
+* Wed Mar 25 2020 Ian Kent <ikent@redhat.com> - 5.0.7-111
+- bz1806514 - strictexpire option not set for offset mounts
+  - fix patch not applied.
+- Related: rhbz#1806514
+
+* Wed Mar 25 2020 Ian Kent <ikent@redhat.com> - 5.0.7-110
+- bz1806514 - strictexpire option not set for offset mounts
+  - also use strictexpire for offsets.
+- Resolves: rhbz#1806514
+
 * Tue Aug 20 2019 Ian Kent <ikent@redhat.com> - 5.0.7-109
 - bz1728914 - getmntent returns additional "-hosts" entries when
   automounter is used with "hosts" map
