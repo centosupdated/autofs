@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 113%{?dist}
+Release: 116%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -521,6 +521,17 @@ Patch920: autofs-5.1.5-fix-missing-initialization-of-autofs_point-flags.patch
 
 Patch921: autofs-5.1.5-also-use-strictexpire-for-offsets.patch
 Patch922: autofs-5.1.6-fix-trailing-dollar-sun-entry-expansion.patch
+
+Patch923: autofs-5.1.6-initialize-struct-addrinfo-for-getaddrinfo-calls.patch
+Patch924: autofs-5.1.6-fix-quoted-string-length-calc-in-expandsunent.patch
+Patch925: autofs-5.1.6-fix-autofs-mount-options-construction.patch
+
+Patch926: autofs-5.1.6-fix-direct-mount-unlink_mount_tree-path.patch
+Patch927: autofs-5.1.6-fix-unlink-mounts-umount-order.patch
+
+Patch928: autofs-5.1.6-mount_nfs_c-fix-local-rdma-share-not-mounting.patch
+
+Patch929: autofs-5.1.6-fix-incorrect-logical-compare-in-unlink_mount_tree.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
@@ -1082,6 +1093,17 @@ echo %{version}-%{release} > .version
 %patch921 -p1
 %patch922 -p1
 
+%patch923 -p1
+%patch924 -p1
+%patch925 -p1
+
+%patch926 -p1
+%patch927 -p1
+
+%patch928 -p1
+
+%patch929 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking \
@@ -1178,6 +1200,30 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Fri Oct 30 2020 Ian Kent <ikent@redhat.com> - 5.0.7-116
+- bz1885511 - automount force unlink option (-F) does not work as expected
+  on autofs-5.0.7-109.el7
+  - fix incorrect logical compare in unlink_mount_tree().
+- Related: rhbz#1885511
+
+* Fri Oct 30 2020 Ian Kent <ikent@redhat.com> - 5.0.7-115
+- bz1885511 - automount force unlink option (-F) does not work as expected
+  on autofs-5.0.7-109.el7
+  - fix direct mount unlink_mount_tree() path.
+  - fix unlink mounts umount order.
+- bz1858586 - autofs share doesn't mount when using nobind over RDMA where
+  nfs-server and nfs-client are the same systems
+  - mount_nfs.c fix local rdma share not mounting.
+- Resolves: rhbz#1885511 rhbz#1858586
+
+* Fri Jun 26 2020 Ian Kent <ikent@redhat.com> - 5.0.7-114
+- bz1847762 - automount program crashes with "malloc(): invalid next size
+  (unsorted)
+  - initialize struct addrinfo for getaddrinfo() calls.
+  - fix quoted string length calc in expandsunent().
+  - fix autofs mount options construction.
+-Resolves: rhbz#1847762
+
 * Mon Mar 30 2020 Ian Kent <ikent@redhat.com> - 5.0.7-113
 - Fix changelog revision for previous 2 commits.
 - Related: rhbz#1806514 rhbz#1818664
