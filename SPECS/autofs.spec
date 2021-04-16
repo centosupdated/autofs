@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 48%{?dist}
+Release: 66%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -134,6 +134,104 @@ Patch117: autofs-5.1.6-use-a-valid-timeout-in-lookup_prune_one_cache.patch
 Patch118: autofs-5.1.6-dont-prune-offset-map-entries.patch
 Patch119: autofs-5.1.6-simplify-sss-source-stale-check.patch
 
+# Bug 1912106
+# Dependendant patches for expire improvement series.
+Patch120: autofs-5.1.4-use-defines-for-expire-type.patch
+Patch121: autofs-5.1.4-remove-unused-function-dump_master.patch
+Patch122: autofs-5.1.5-fix-additional-typing-errors.patch
+Patch123: autofs-5.1.6-make-bind-mounts-propagation-slave-by-default.patch
+Patch124: autofs-5.1.6-fix-browse-dir-not-re-created-on-symlink-expire.patch
+# Expire improvement series.
+Patch125: autofs-5.1.6-update-list_h.patch
+Patch126: autofs-5.1.6-add-hashtable-implementation.patch
+Patch127: autofs-5.1.6-change-mountpoint-to-mp-in-struct-ext_mount.patch
+Patch128: autofs-5.1.6-make-external-mounts-independent-of-amd_entry.patch
+Patch129: autofs-5.1.6-make-external-mounts-use-simpler-hashtable.patch
+Patch130: autofs-5.1.6-add-a-hash-index-to-mnt_list.patch
+Patch131: autofs-5.1.6-use-mnt_list-for-submounts.patch
+Patch132: autofs-5.1.6-use-mnt_list-for-amdmounts.patch
+Patch133: autofs-5.1.6-make-umount_autofs-static.patch
+Patch134: autofs-5.1.6-remove-force-parameter-from-umount_all.patch
+Patch135: autofs-5.1.6-fix-remount-expire.patch
+Patch136: autofs-5.1.6-fix-stale-offset-directories-disable-mount.patch
+Patch137: autofs-5.1.6-use-struct-mnt_list-to-track-mounted-mounts.patch
+Patch138: autofs-5.1.6-use-struct-mnt_list-mounted-list-for-expire.patch
+Patch139: autofs-5.1.6-remove-unused-function-tree_get_mnt_list.patch
+Patch140: autofs-5.1.6-only-add-expire-alarm-for-active-mounts.patch
+Patch141: autofs-5.1.6-move-submount-check-into-conditional_alarm_add.patch
+Patch142: autofs-5.1.6-move-lib_master_c-to-daemon_master_c.patch
+Patch143: autofs-5.1.6-use-master_list_empty-for-list-empty-check.patch
+Patch144: autofs-5.1.6-add-helper-to-construct-mount-point-path.patch
+# Additional fixes for bug 1912106.
+Patch145: autofs-5.1.7-add-xdr_exports.patch
+Patch146: autofs-5.1.7-remove-mount_x-and-rpcgen-dependencies.patch
+Patch147: autofs-5.1.7-dont-use-realloc-in-host-exports-list-processing.patch
+Patch148: autofs-5.1.7-use-sprintf-when-constructing-hosts-mapent.patch
+Patch149: autofs-5.1.7-fix-mnts_remove_amdmount-uses-wrong-list.patch
+Patch150: autofs-5.1.7-eliminate-cache_lookup_offset-usage.patch
+Patch151: autofs-5.1.7-fix-is-mounted-check-on-non-existent-path.patch
+Patch152: autofs-5.1.7-simplify-get_parent.patch
+Patch153: autofs-5.1.7-set-offset-parent-in-update_offset_entry.patch
+Patch154: autofs-5.1.7-remove-redundant-variables-from-mount_autofs_offset.patch
+Patch155: autofs-5.1.7-remove-unused-parameter-form-do_mount_autofs_offset.patch
+Patch156: autofs-5.1.7-refactor-umount_multi_triggers.patch
+Patch157: autofs-5.1.7-eliminate-clean_stale_multi_triggers.patch
+Patch158: autofs-5.1.7-simplify-mount_subtree-mount-check.patch
+Patch159: autofs-5.1.7-fix-mnts_get_expire_list-expire-list-construction.patch
+Patch160: autofs-5.1.7-fix-inconsistent-locking-in-umount_subtree_mounts.patch
+Patch161: autofs-5.1.7-fix-return-from-umount_subtree_mounts-on-offset-list-delete.patch
+Patch162: autofs-5.1.7-pass-mapent_cache-to-update_offset_entry.patch
+Patch163: autofs-5.1.7-fix-inconsistent-locking-in-parse_mount.patch
+Patch164: autofs-5.1.7-remove-unused-mount-offset-list-lock-functions.patch
+Patch165: autofs-5.1.7-eliminate-count_mounts-from-expire_proc_indirect.patch
+Patch166: autofs-5.1.7-eliminate-some-strlen-calls-in-offset-handling.patch
+Patch167: autofs-5.1.7-dont-add-offset-mounts-to-mounted-mounts-table.patch
+Patch168: autofs-5.1.7-reduce-umount-EBUSY-check-delay.patch
+Patch169: autofs-5.1.7-cleanup-cache_delete-a-little.patch
+Patch170: autofs-5.1.7-rename-path-to-m_offset-in-update_offset_entry.patch
+Patch171: autofs-5.1.7-dont-pass-root-to-do_mount_autofs_offset.patch
+Patch172: autofs-5.1.7-rename-tree-implementation-functions.patch
+Patch173: autofs-5.1.6-fix-program-map-multi-mount-lookup-after-mount-fail.patch
+Patch174: autofs-5.1.7-add-some-multi-mount-macros.patch
+Patch175: autofs-5.1.7-remove-unused-functions-cache_dump_multi-and-cache_dump_cache.patch
+Patch176: autofs-5.1.7-add-a-len-field-to-struct-autofs_point.patch
+Patch177: autofs-5.1.7-make-tree-implementation-data-independent.patch
+Patch178: autofs-5.1.7-add-mapent-tree-implementation.patch
+Patch179: autofs-5.1.7-add-tree_mapent_add_node.patch
+Patch180: autofs-5.1.7-add-tree_mapent_delete_offsets.patch
+Patch181: autofs-5.1.7-add-tree_mapent_traverse_subtree.patch
+Patch182: autofs-5.1.7-fix-mount_fullpath.patch
+Patch183: autofs-5.1.7-add-tree_mapent_cleanup_offsets.patch
+Patch184: autofs-5.1.7-add-set_offset_tree_catatonic.patch
+Patch185: autofs-5.1.7-add-mount-and-umount-offsets-functions.patch
+Patch186: autofs-5.1.7-switch-to-use-tree-implementation-for-offsets.patch
+Patch187: autofs-5.1.7-remove-obsolete-functions.patch
+Patch188: autofs-5.1.7-remove-redundant-local-var-from-sun_mount.patch
+Patch189: autofs-5.1.7-use-mount_fullpath-in-one-spot-in-parse_mount.patch
+Patch190: autofs-5.1.7-pass-root-length-to-mount_fullpath.patch
+Patch191: autofs-5.1.7-remove-unused-function-master_submount_list_empty.patch
+Patch192: autofs-5.1.7-move-amd-mounts-removal-into-lib_mounts_c.patch
+Patch193: autofs-5.1.7-check-for-offset-with-no-mount-location.patch
+Patch194: autofs-5.1.7-remove-mounts_mutex.patch
+Patch195: autofs-5.1.7-remove-unused-variable-from-get_exports.patch
+# Coverity fixes resulting from bug 1912106 change.
+Patch196: autofs-5.1.7-add-missing-free-in-handle_mounts.patch
+Patch197: autofs-5.1.7-remove-redundant-if-check.patch
+Patch198: autofs-5.1.7-fix-possible-memory-leak-in-master_parse.patch
+Patch199: autofs-5.1.7-fix-possible-memory-leak-in-mnts_add_amdmount.patch
+Patch200: autofs-5.1.7-fix-double-unlock-in-parse_mount.patch
+Patch201: autofs-5.1.7-add-length-check-in-umount_subtree_mounts.patch
+Patch202: autofs-5.1.7-fix-flag-check-in-umount_multi.patch
+Patch203: autofs-5.1.7-dont-try-umount-after-stat-ENOENT-fail.patch
+Patch204: autofs-5.1.7-remove-redundant-assignment-in-master_add_amd_mount_section_mounts.patch
+Patch205: autofs-5.1.7-fix-dead-code-in-mnts_add_mount.patch
+Patch206: autofs-5.1.7-fix-arg-not-used-in-print.patch
+Patch207: autofs-5.1.7-fix-missing-lock-release-in-mount_subtree.patch
+Patch208: autofs-5.1.7-fix-double-free-in-parse_mapent.patch
+Patch209: autofs-5.1.7-refactor-lookup_prune_one_cache-a-bit.patch
+Patch210: autofs-5.1.7-cater-for-empty-mounts-list-in-mnts_get_expire_list.patch
+Patch211: autofs-5.1.7-add-ext_mount_hash_mutex-lock-helpers.patch
+
 %if %{with_systemd}
 BuildRequires: systemd-units
 BuildRequires: systemd-devel
@@ -142,7 +240,7 @@ BuildRequires: gcc
 BuildRequires: autoconf, openldap-devel, bison, flex, libxml2-devel
 BuildRequires: cyrus-sasl-devel, openssl-devel module-init-tools util-linux
 BuildRequires: e2fsprogs libtirpc-devel libsss_autofs libnsl2-devel
-BuildRequires: rpcgen pkgconfig
+BuildRequires: pkgconfig
 Conflicts: cyrus-sasl-lib < 2.1.23-9
 Requires: bash coreutils sed gawk grep module-init-tools /bin/ps
 %if %{with_systemd}
@@ -314,6 +412,99 @@ echo %{version}-%{release} > .version
 %patch118 -p1
 %patch119 -p1
 
+%patch120 -p1
+%patch121 -p1
+%patch122 -p1
+%patch123 -p1
+%patch124 -p1
+%patch125 -p1
+%patch126 -p1
+%patch127 -p1
+%patch128 -p1
+%patch129 -p1
+%patch130 -p1
+%patch131 -p1
+%patch132 -p1
+%patch133 -p1
+%patch134 -p1
+%patch135 -p1
+%patch136 -p1
+%patch137 -p1
+%patch138 -p1
+%patch139 -p1
+%patch140 -p1
+%patch141 -p1
+%patch142 -p1
+%patch143 -p1
+%patch144 -p1
+%patch145 -p1
+%patch146 -p1
+%patch147 -p1
+%patch148 -p1
+%patch149 -p1
+%patch150 -p1
+%patch151 -p1
+%patch152 -p1
+%patch153 -p1
+%patch154 -p1
+%patch155 -p1
+%patch156 -p1
+%patch157 -p1
+%patch158 -p1
+%patch159 -p1
+%patch160 -p1
+%patch161 -p1
+%patch162 -p1
+%patch163 -p1
+%patch164 -p1
+%patch165 -p1
+%patch166 -p1
+%patch167 -p1
+%patch168 -p1
+%patch169 -p1
+%patch170 -p1
+%patch171 -p1
+%patch172 -p1
+%patch173 -p1
+%patch174 -p1
+%patch175 -p1
+%patch176 -p1
+%patch177 -p1
+%patch178 -p1
+%patch179 -p1
+%patch180 -p1
+%patch181 -p1
+%patch182 -p1
+%patch183 -p1
+%patch184 -p1
+%patch185 -p1
+%patch186 -p1
+%patch187 -p1
+%patch188 -p1
+%patch189 -p1
+%patch190 -p1
+%patch191 -p1
+%patch192 -p1
+%patch193 -p1
+%patch194 -p1
+%patch195 -p1
+%patch196 -p1
+%patch197 -p1
+%patch198 -p1
+%patch199 -p1
+%patch200 -p1
+%patch201 -p1
+%patch202 -p1
+%patch203 -p1
+%patch204 -p1
+%patch205 -p1
+%patch206 -p1
+%patch207 -p1
+%patch208 -p1
+%patch209 -p1
+%patch210 -p1
+%patch211 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking --enable-ignore-busy --with-libtirpc --without-hesiod %{?systemd_configure_arg:}
@@ -408,6 +599,118 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Tue Mar 16 2021 Ian Kent <ikent@redhat.com> - 5.1.4-66
+- bz1912106 - Using -hosts option does not resolve host from /etc/hosts and mount
+  failes
+  - Coverity fixes
+    - add missing free in handle_mounts().
+    - remove redundant if check.
+    - fix possible memory leak in master_parse().
+    - fix possible memory leak in mnts_add_amdmount().
+    - fix double unlock in parse_mount().
+    - add length check in umount_subtree_mounts().
+    - fix flags check in umount_multi().
+    - dont try umount after stat() ENOENT fail.
+    - remove redundant assignment in master_add_amd_mount_section_mounts().
+    - fix dead code in mnts_add_mount().
+    - fix arg not used in error print.
+    - fix missing lock release in mount_subtree().
+    - fix double free in parse_mapent().
+    - refactor lookup_prune_one_cache() a bit.
+    - cater for empty mounts list in mnts_get_expire_list().
+    - add ext_mount_hash_mutex lock helpers.
+- Related: rhbz#1912106
+
+* Tue Mar 16 2021 Ian Kent <ikent@redhat.com> - 5.1.4-65
+- bz1912106 - Using -hosts option does not resolve host from /etc/hosts and mount
+  failes
+  - fix unapplied patch.
+  - remove unused variable from get_exports().
+- Related: rhbz#1912106
+
+* Tue Mar 16 2021 Ian Kent <ikent@redhat.com> - 5.1.4-64
+- bz1912106 - Using -hosts option does not resolve host from /etc/hosts and mount
+  failes
+  # Dependendant patches for expire improvement series.
+  - use defines for expire type.
+  - remove unused function dump_master().
+  - fix additional typing errors.
+  - make bind mounts propagation slave by default.
+  - fix browse dir not re-created on symlink expire.
+  # Expire improvement series.
+  - update list.h.
+  - add hashtable implementation.
+  - change mountpoint to mp in struct ext_mount.
+  - make external mounts independent of amd_entry.
+  - make external mounts use simpler hashtable.
+  - add a hash index to mnt_list.
+  - use mnt_list for submounts.
+  - use mnt_list for amdmounts.
+  - make umount_autofs() static.
+  - remove force parameter from umount_all().
+  - fix remount expire.
+  - fix stale offset directories disable mount.
+  - use struct mnt_list to track mounted mounts.
+  - use struct mnt_list mounted list for expire.
+  - remove unused function tree_get_mnt_list().
+  - only add expre alarm for active mounts.
+  - move submount check into conditional_alarm_add().
+  - move lib/master.c to daemon/master.c.
+  - use master_list_empty() for list empty check.
+  - add helper to construct mount point path.
+  # Additional fixes.
+  - add xdr_exports().
+  - remove mount.x and rpcgen dependencies.
+  - dont use realloc in host exports list processing.
+  - use sprintf() when constructing hosts mapent.
+  - fix mnts_remove_amdmount() uses wrong list.
+  - eliminate cache_lookup_offset() usage.
+  - fix is mounted check on non existent path.
+  - simplify cache_get_parent().
+  - set offset parent in update_offset_entry().
+  - remove redundant variables from mount_autofs_offset().
+  - remove unused parameter form do_mount_autofs_offset().
+  - refactor umount_multi_triggers().
+  - eliminate clean_stale_multi_triggers().
+  - simplify mount_subtree() mount check.
+  - fix mnts_get_expire_list() expire list construction.
+  - fix inconsistent locking in umount_subtree_mounts().
+  - fix return from umount_subtree_mounts() on offset list delete.
+  - pass mapent_cache to update_offset_entry().
+  - fix inconsistent locking in parse_mount().
+  - remove unused mount offset list lock functions.
+  - eliminate count_mounts() from expire_proc_indirect().
+  - eliminate some strlen calls in offset handling.
+  - don't add offset mounts to mounted mounts table.
+  - reduce umount EBUSY check delay.
+  - cleanup cache_delete() a little.
+  - rename path to m_offset in update_offset_entry().
+  - don't pass root to do_mount_autofs_offset().
+  - rename tree implementation functions.
+  - fix program map multi-mount lookup after mount fail.
+  - add some multi-mount macros.
+  - remove unused functions cache_dump_multi() and cache_dump_cache().
+  - add a len field to struct autofs_point.
+  - make tree implementation data independent.
+  - add mapent tree implementation.
+  - add tree_mapent_add_node().
+  - add tree_mapent_delete_offsets().
+  - add tree_mapent_traverse_subtree().
+  - fix mount_fullpath().
+  - add tree_mapent_cleanup_offsets().
+  - add set_offset_tree_catatonic().
+  - add mount and umount offsets functions.
+  - switch to use tree implementation for offsets.
+  - remove obsolete functions.
+  - remove redundant local var from sun_mount().
+  - use mount_fullpath() in one spot in parse_mount().
+  - pass root length to mount_fullpath().
+  - remove unused function master_submount_list_empty().
+  - move amd mounts removal into lib/mounts.c.
+  - check for offset with no mount location.
+  - remove mounts_mutex.
+- Resolves: rhbz#1912106
+
 * Fri Nov 27 2020 Ian Kent <ikent@redhat.com> - 5.1.4-48
 - bz1892184 - autofs: return a connection failure until maps have been fetched
   - fix lookup_nss_read_master() nsswicth check return.
