@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 66%{?dist}
+Release: 66%{?dist}.0.1
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
