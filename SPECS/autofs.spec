@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 66%{?dist}.0.1
+Release: 68%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -231,6 +231,9 @@ Patch208: autofs-5.1.7-fix-double-free-in-parse_mapent.patch
 Patch209: autofs-5.1.7-refactor-lookup_prune_one_cache-a-bit.patch
 Patch210: autofs-5.1.7-cater-for-empty-mounts-list-in-mnts_get_expire_list.patch
 Patch211: autofs-5.1.7-add-ext_mount_hash_mutex-lock-helpers.patch
+
+Patch212: autofs-5.1.7-fix-amd-section-mounts-map-reload.patch
+Patch213: autofs-5.1.7-fix-amd-hosts-mount-expire.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -505,6 +508,9 @@ echo %{version}-%{release} > .version
 %patch210 -p1
 %patch211 -p1
 
+%patch212 -p1
+%patch213 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking --enable-ignore-busy --with-libtirpc --without-hesiod %{?systemd_configure_arg:}
@@ -599,6 +605,19 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Mon May 10 2021 Ian Kent <ikent@redhat.com> - 5.1.4-68
+- bz1958487 - autofs amd mounts present in the configuration get umounted
+  on reload
+  - fix amd section mounts map reload.
+- bz1958485 - autofs amd type host mounts fail for certain host names
+  - fix amd hosts mount expire.
+- Resolves: rhbz#1958487 rhbz#1958485
+
+* Thu May 06 2021 Ian Kent <ikent@redhat.com> - 5.1.4-67
+- bz1954430 - Please, rebuild autofs-5.1.4-66.el8
+  - rebuild with fixed binutils.
+- Resolves: rhbz#1954430
+
 * Tue Mar 16 2021 Ian Kent <ikent@redhat.com> - 5.1.4-66
 - bz1912106 - Using -hosts option does not resolve host from /etc/hosts and mount
   failes
