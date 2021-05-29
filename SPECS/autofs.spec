@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 68%{?dist}
+Release: 69%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -234,6 +234,11 @@ Patch211: autofs-5.1.7-add-ext_mount_hash_mutex-lock-helpers.patch
 
 Patch212: autofs-5.1.7-fix-amd-section-mounts-map-reload.patch
 Patch213: autofs-5.1.7-fix-amd-hosts-mount-expire.patch
+Patch214: autofs-5.1.7-fix-offset-entries-order.patch
+Patch215: autofs-5.1.7-use-mapent-tree-root-for-tree_mapent_add_node.patch
+Patch216: autofs-5.1.7-eliminate-redundant-cache-lookup-in-tree_mapent_add_node.patch
+Patch217: autofs-5.1.7-fix-hosts-map-offset-order.patch
+Patch218: autofs-5.1.7-fix-direct-mount-deadlock.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -510,6 +515,11 @@ echo %{version}-%{release} > .version
 
 %patch212 -p1
 %patch213 -p1
+%patch214 -p1
+%patch215 -p1
+%patch216 -p1
+%patch217 -p1
+%patch218 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -605,6 +615,15 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Wed May 19 2021 Ian Kent <ikent@redhat.com> - 5.1.4-69
+- bz1961492 - autofs: regression in offset ordering
+  - fix offset entries order.
+  - use mapent tree root for tree_mapent_add_node().
+  - eliminate redundant cache lookup in tree_mapent_add_node().
+  - fix hosts map offset order.
+  - fix direct mount deadlock.
+- Resolves: rhbz#1961492
+
 * Mon May 10 2021 Ian Kent <ikent@redhat.com> - 5.1.4-68
 - bz1958487 - autofs amd mounts present in the configuration get umounted
   on reload
