@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 69%{?dist}
+Release: 71%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -239,6 +239,10 @@ Patch215: autofs-5.1.7-use-mapent-tree-root-for-tree_mapent_add_node.patch
 Patch216: autofs-5.1.7-eliminate-redundant-cache-lookup-in-tree_mapent_add_node.patch
 Patch217: autofs-5.1.7-fix-hosts-map-offset-order.patch
 Patch218: autofs-5.1.7-fix-direct-mount-deadlock.patch
+
+Patch219: autofs-5.1.7-fix-lookup_prune_one_cache-refactoring-change.patch
+Patch220: autofs-5.1.7-add-missing-description-of-null-map-option.patch
+Patch221: autofs-5.1.6-fix-empty-mounts-list-return-from-unlink_mount_tree.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -521,6 +525,10 @@ echo %{version}-%{release} > .version
 %patch217 -p1
 %patch218 -p1
 
+%patch219 -p1
+%patch220 -p1
+%patch221 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking --enable-ignore-busy --with-libtirpc --without-hesiod %{?systemd_configure_arg:}
@@ -615,6 +623,19 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Tue Jun 08 2021 Ian Kent <ikent@redhat.com> - 5.1.4-71
+- bz1969210 - autofs: already mounted as other than autofs or failed to unlink
+  entry in tree
+  - fix empty mounts list return from unlink_mount_tree().
+- Resolves: rhbz#1969210
+
+* Tue Jun 01 2021 Ian Kent <ikent@redhat.com> - 5.1.4-70
+- bz1965862 - A recent Coverity change can cause an infinit loop on map reload
+  - fix lookup_prune_one_cache() refactoring change.
+- bz1963129 - auto.master manpage doesn't mention -null or other built-in maps
+  - add missing desciption of null map option.
+- Resolves: rhbz#1965862 rhbz#1963129
+
 * Wed May 19 2021 Ian Kent <ikent@redhat.com> - 5.1.4-69
 - bz1961492 - autofs: regression in offset ordering
   - fix offset entries order.
