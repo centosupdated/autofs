@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 71%{?dist}
+Release: 74%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -243,6 +243,9 @@ Patch218: autofs-5.1.7-fix-direct-mount-deadlock.patch
 Patch219: autofs-5.1.7-fix-lookup_prune_one_cache-refactoring-change.patch
 Patch220: autofs-5.1.7-add-missing-description-of-null-map-option.patch
 Patch221: autofs-5.1.6-fix-empty-mounts-list-return-from-unlink_mount_tree.patch
+
+Patch222: autofs-5.1.7-fix-nonstrict-offset-mount-fail-handling.patch
+Patch223: autofs-5.1.6-remove-intr-hosts-map-mount-option.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -529,6 +532,9 @@ echo %{version}-%{release} > .version
 %patch220 -p1
 %patch221 -p1
 
+%patch222 -p1
+%patch223 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking --enable-ignore-busy --with-libtirpc --without-hesiod %{?systemd_configure_arg:}
@@ -623,6 +629,23 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Tue Jun 22 2021 Ian Kent <ikent@redhat.com> - 5.1.4-74
+- bz1974309 - Removal of default intr mount option while using -hosts
+  and host.net
+  - remove intr hosts map mount option.
+  - fix previous changelog entry revision.
+- Resolves: rhbz#1974309
+
+* Fri Jun 18 2021 Ian Kent <ikent@redhat.com> - 5.1.4-73
+- bz1973025 - /net mount being not cleanly mounted and unmounted
+  - correct patch, fix nonstrict offset mount fail handling.
+- Related: rhbz#1973025
+
+* Fri Jun 18 2021 Ian Kent <ikent@redhat.com> - 5.1.4-72
+- bz1973025 - /net mount being not cleanly mounted and unmounted
+  - fix nonstrict offset mount fail handling.
+- Resolves: rhbz#1973025
+
 * Tue Jun 08 2021 Ian Kent <ikent@redhat.com> - 5.1.4-71
 - bz1969210 - autofs: already mounted as other than autofs or failed to unlink
   entry in tree
