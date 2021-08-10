@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 48%{?dist}
+Release: 48%{?dist}.1
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -133,6 +133,8 @@ Patch116: autofs-5.1.6-improve-sss-getautomntbyname-error-handling.patch
 Patch117: autofs-5.1.6-use-a-valid-timeout-in-lookup_prune_one_cache.patch
 Patch118: autofs-5.1.6-dont-prune-offset-map-entries.patch
 Patch119: autofs-5.1.6-simplify-sss-source-stale-check.patch
+
+Patch120: autofs-5.1.6-fix-empty-mounts-list-return-from-unlink_mount_tree.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -314,6 +316,8 @@ echo %{version}-%{release} > .version
 %patch118 -p1
 %patch119 -p1
 
+%patch120 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking --enable-ignore-busy --with-libtirpc --without-hesiod %{?systemd_configure_arg:}
@@ -408,6 +412,12 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Mon Jun 21 2021 Ian Kent <ikent@redhat.com> - 5.1.4-48.el8_4.1
+- bz1973888 - autofs: already mounted as other than autofs or failed to unlink
+  entry in tree
+  - fix empty mounts list return from unlink_mount_tree().
+- Resolves: rhbz#1973888
+
 * Fri Nov 27 2020 Ian Kent <ikent@redhat.com> - 5.1.4-48
 - bz1892184 - autofs: return a connection failure until maps have been fetched
   - fix lookup_nss_read_master() nsswicth check return.
