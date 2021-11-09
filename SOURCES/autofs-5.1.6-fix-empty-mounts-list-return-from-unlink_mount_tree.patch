@@ -19,17 +19,17 @@ Signed-off-by: Ian Kent <raven@themaw.net>
 
 --- autofs-5.1.4.orig/CHANGELOG
 +++ autofs-5.1.4/CHANGELOG
-@@ -111,6 +111,7 @@ xx/xx/2018 autofs-5.1.5
- - use a valid timeout in lookup_prune_one_cache().
- - dont prune offset map entries.
- - simplify sss source stale check.
+@@ -75,6 +75,7 @@
+ - fix direct mount deadlock.
+ - fix lookup_prune_one_cache() refactoring change.
+ - add missing description of null map option.
 +- fix empty mounts list return from unlink_mount_tree().
  
- 19/12/2017 autofs-5.1.4
- - fix spec file url.
+ xx/xx/2018 autofs-5.1.5
+ - fix flag file permission.
 --- autofs-5.1.4.orig/lib/mounts.c
 +++ autofs-5.1.4/lib/mounts.c
-@@ -954,9 +954,13 @@ int unlink_mount_tree(struct autofs_poin
+@@ -2115,9 +2115,13 @@ int unlink_mount_tree(struct autofs_poin
  	struct mnt_list *mnts, *mnt;
  	int rv, ret = 1;
  
