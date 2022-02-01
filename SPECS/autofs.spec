@@ -12,7 +12,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.7
-Release: 24%{?dist}
+Release: 27%{?dist}
 Epoch: 1
 License: GPLv2+
 Source: https://www.kernel.org/pub/linux/daemons/autofs/v5/autofs-%{version}-2.tar.gz
@@ -101,6 +101,11 @@ Patch78: autofs-5.1.7-fix-nonstrict-offset-mount-fail-handling.patch
 Patch79: autofs-5.1.7-fix-concat_options-error-handling.patch
 Patch80: autofs-5.1.7-eliminate-some-more-alloca-usage.patch
 Patch81: autofs-5.1.7-use-default-stack-size-for-threads.patch
+
+Patch82: autofs-5.1.8-fix-kernel-mount-status-notification.patch
+Patch83: autofs-5.1.8-fix-fedfs-build-flags.patch
+Patch84: autofs-5.1.8-fix-set-open-file-limit.patch
+Patch85: autofs-5.1.8-improve-descriptor-open-error-reporting.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -249,6 +254,11 @@ echo %{version}-%{release} > .version
 %patch80 -p1
 %patch81 -p1
 
+%patch82 -p1
+%patch83 -p1
+%patch84 -p1
+%patch85 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure \
@@ -356,6 +366,25 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Sun Jan 09 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-27
+- bz2028746 - autofs service has not proper limits set to be able to handle
+  many mounts
+  - fix set open file limit.
+  - improve descriptor open error reporting.
+- Resolves: rhbz#2028746
+
+* Tue Dec 21 2021 Ian Kent <ikent@redhat.com> - 1:5.1.7-26
+- bz2028301 - autofs: send FAIL cmd/ioctl mess when encountering problems with
+  mount trigger
+  - fix fedfs build flags.
+- Related: rhbz#2028301
+
+* Mon Dec 20 2021 Ian Kent <ikent@redhat.com> - 1:5.1.7-25
+- bz2028301 - autofs: send FAIL cmd/ioctl mess when encountering problems with
+  mount trigger
+  - fix kernel mount status notification.
+- Resolves: rhbz#2028301
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com>
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
