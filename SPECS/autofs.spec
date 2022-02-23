@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 81%{?dist}
+Release: 82%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -262,6 +262,9 @@ Patch234: autofs-5.1.8-fix-use-after-free-in-tree_mapent_delete_offset_tree.patc
 Patch235: autofs-5.1.8-fix-memory-leak-in-xdr_exports.patch
 Patch236: autofs-5.1.8-avoid-calling-pthread_getspecific-with-NULL-key_thread_attempt_id.patch
 Patch237: autofs-5.1.8-fix-sysconf-return-handling.patch
+Patch238: autofs-5.1.4-make-umount_ent-recognise-forced-umount.patch
+Patch239: autofs-5.1.8-remove-nonstrict-parameter-from-tree_mapent_umount_offsets.patch
+Patch240: autofs-5.1.8-fix-handling-of-incorrect-return-from-umount_ent.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -566,6 +569,9 @@ echo %{version}-%{release} > .version
 %patch235 -p1
 %patch236 -p1
 %patch237 -p1
+%patch238 -p1
+%patch239 -p1
+%patch240 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -661,6 +667,13 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Tue Feb 15 2022 Ian Kent <ikent@redhat.com> - 5.1.4-82
+- bz2052122 - autofs attempts unmount on directory in use
+  - make umount_ent() recognise forced umount.
+  - remove nonstrict parameter from tree_mapent_umount_offsets().
+  - fix handling of incorrect return from umount_ent().
+- Resolves: rhbz#2052122
+
 * Mon Feb 14 2022 Ian Kent <ikent@redhat.com> - 5.1.4-81
 - bz2033552 - Using -hosts option does not work after upgrading from 8.4 to 8.5
   - fix root offset error handling.
