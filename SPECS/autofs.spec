@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 74%{?dist}
+Release: 82%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -246,6 +246,25 @@ Patch221: autofs-5.1.6-fix-empty-mounts-list-return-from-unlink_mount_tree.patch
 
 Patch222: autofs-5.1.7-fix-nonstrict-offset-mount-fail-handling.patch
 Patch223: autofs-5.1.6-remove-intr-hosts-map-mount-option.patch
+
+Patch224: autofs-5.1.8-fix-kernel-mount-status-notification.patch
+Patch225: autofs-5.1.8-fix-set-open-file-limit.patch
+Patch226: autofs-5.1.8-improve-descriptor-open-error-reporting.patch
+Patch227: autofs-5.1.6-fix-double-quoting-in-auto.smb.patch
+Patch228: autofs-5.1.6-fix-double-quoting-of-ampersand-in-auto.smb-as-well.patch
+
+Patch229: autofs-5.1.8-fix-root-offset-error-handling.patch
+Patch230: autofs-5.1.8-fix-nonstrict-fail-handling-of-last-offset-mount.patch
+Patch231: autofs-5.1.8-dont-fail-on-duplicate-host-export-entry.patch
+Patch232: autofs-5.1.8-fix-loop-under-run-in-cache_get_offset_parent.patch
+Patch233: autofs-5.1.8-simplify-cache_add-a-little.patch
+Patch234: autofs-5.1.8-fix-use-after-free-in-tree_mapent_delete_offset_tree.patch
+Patch235: autofs-5.1.8-fix-memory-leak-in-xdr_exports.patch
+Patch236: autofs-5.1.8-avoid-calling-pthread_getspecific-with-NULL-key_thread_attempt_id.patch
+Patch237: autofs-5.1.8-fix-sysconf-return-handling.patch
+Patch238: autofs-5.1.4-make-umount_ent-recognise-forced-umount.patch
+Patch239: autofs-5.1.8-remove-nonstrict-parameter-from-tree_mapent_umount_offsets.patch
+Patch240: autofs-5.1.8-fix-handling-of-incorrect-return-from-umount_ent.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -535,6 +554,25 @@ echo %{version}-%{release} > .version
 %patch222 -p1
 %patch223 -p1
 
+%patch224 -p1
+%patch225 -p1
+%patch226 -p1
+%patch227 -p1
+%patch228 -p1
+
+%patch229 -p1
+%patch230 -p1
+%patch231 -p1
+%patch232 -p1
+%patch233 -p1
+%patch234 -p1
+%patch235 -p1
+%patch236 -p1
+%patch237 -p1
+%patch238 -p1
+%patch239 -p1
+%patch240 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure --disable-mount-locking --enable-ignore-busy --with-libtirpc --without-hesiod %{?systemd_configure_arg:}
@@ -629,6 +667,44 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Tue Feb 15 2022 Ian Kent <ikent@redhat.com> - 5.1.4-82
+- bz2052122 - autofs attempts unmount on directory in use
+  - make umount_ent() recognise forced umount.
+  - remove nonstrict parameter from tree_mapent_umount_offsets().
+  - fix handling of incorrect return from umount_ent().
+- Resolves: rhbz#2052122
+
+* Mon Feb 14 2022 Ian Kent <ikent@redhat.com> - 5.1.4-81
+- bz2033552 - Using -hosts option does not work after upgrading from 8.4 to 8.5
+  - fix root offset error handling.
+  - fix nonstrict fail handling of last offset mount.
+  - dont fail on duplicate offset entry tree add.
+  - fix loop under run in cache_get_offset_parent().
+  - simplify cache_add() a little.
+  - fix use after free in tree_mapent_delete_offset_tree().
+  - fix memory leak in xdr_exports().
+  - avoid calling pthread_getspecific() with NULL key_thread_attempt_id.
+  - fix sysconf(3) return handling.
+- Resolves: rhbz#2033552
+
+* Fri Dec 03 2021 Ian Kent <ikent@redhat.com> - 5.1.4-77
+- bz2025509 - Autofs auto.smb awk script fails on shares with dollar signs
+  - fix double quoting in auto.smb.
+  - fix double quoting of ampersand in auto.smb as well.
+- Resolves: rhbz#2025509
+
+* Thu Dec 02 2021 Ian Kent <ikent@redhat.com> - 5.1.4-76
+- bz2025963 - autofs service has not proper limits set to be able to handle many mounts
+  - fix set open file limit.
+  - improve descriptor open error reporting.
+- Resolves: rhbz#2025963
+
+* Wed Dec 01 2021 Ian Kent <ikent@redhat.com> - 5.1.4-75
+- bz2023740 - autofs: send FAIL cmd/ioctl mess when encountering problems
+  with mount trigger
+  - fix kernel mount status notification.
+- Resolves: rhbz#2023740
+
 * Tue Jun 22 2021 Ian Kent <ikent@redhat.com> - 5.1.4-74
 - bz1974309 - Removal of default intr mount option while using -hosts
   and host.net
