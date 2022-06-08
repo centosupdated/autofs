@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 82%{?dist}
+Release: 83%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -265,6 +265,8 @@ Patch237: autofs-5.1.8-fix-sysconf-return-handling.patch
 Patch238: autofs-5.1.4-make-umount_ent-recognise-forced-umount.patch
 Patch239: autofs-5.1.8-remove-nonstrict-parameter-from-tree_mapent_umount_offsets.patch
 Patch240: autofs-5.1.8-fix-handling-of-incorrect-return-from-umount_ent.patch
+
+Patch241: autofs-5.1.8-dont-use-initgroups-at-spawn.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -572,6 +574,7 @@ echo %{version}-%{release} > .version
 %patch238 -p1
 %patch239 -p1
 %patch240 -p1
+%patch241 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -667,6 +670,11 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Wed May 18 2022 Ian Kent <ikent@redhat.com> - 5.1.4-83
+- bz2069097 - libnss_sss: threads stuck at sss_nss_lock from initgroups
+  - dont use initgroups() at spawn.
+- Resolves: rhbz#2069097
+
 * Tue Feb 15 2022 Ian Kent <ikent@redhat.com> - 5.1.4-82
 - bz2052122 - autofs attempts unmount on directory in use
   - make umount_ent() recognise forced umount.
