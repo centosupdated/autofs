@@ -12,15 +12,15 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.7
-Release: 27%{?dist}
+Release: 31%{?dist}
 Epoch: 1
 License: GPLv2+
 Source: https://www.kernel.org/pub/linux/daemons/autofs/v5/autofs-%{version}-2.tar.gz
 
 # patches 1 and 2 have been applied to the source tar to remove
 # lib/mount.x as it has an incompatible license.
-Patch1: autofs-5.1.7-add-xdr_exports.patch
-Patch2: autofs-5.1.7-remove-mount_x-and-rpcgen-dependencies.patch
+#Patch1: autofs-5.1.7-add-xdr_exports.patch
+#Patch2: autofs-5.1.7-remove-mount_x-and-rpcgen-dependencies.patch
 Patch3: autofs-5.1.7-dont-use-realloc-in-host-exports-list-processing.patch
 Patch4: autofs-5.1.7-use-sprintf-when-constructing-hosts-mapent.patch
 Patch5: autofs-5.1.7-fix-mnts_remove_amdmount-uses-wrong-list.patch
@@ -107,6 +107,28 @@ Patch83: autofs-5.1.8-fix-fedfs-build-flags.patch
 Patch84: autofs-5.1.8-fix-set-open-file-limit.patch
 Patch85: autofs-5.1.8-improve-descriptor-open-error-reporting.patch
 
+Patch86: autofs-5.1.8-fix-root-offset-error-handling.patch
+Patch87: autofs-5.1.8-fix-fix-root-offset-error-handling.patch
+Patch88: autofs-5.1.8-fix-nonstrict-fail-handling-of-last-offset-mount.patch
+Patch89: autofs-5.1.8-dont-fail-on-duplicate-host-export-entry.patch
+Patch90: autofs-5.1.8-fix-loop-under-run-in-cache_get_offset_parent.patch
+Patch91: autofs-5.1.8-simplify-cache_add-a-little.patch
+Patch92: autofs-5.1.8-fix-use-after-free-in-tree_mapent_delete_offset_tree.patch
+Patch93: autofs-5.1.8-fix-memory-leak-in-xdr_exports.patch
+Patch94: autofs-5.1.8-avoid-calling-pthread_getspecific-with-NULL-key_thread_attempt_id.patch
+Patch95: autofs-5.1.8-fix-sysconf-return-handling.patch
+
+Patch96: autofs-5.1.8-remove-nonstrict-parameter-from-tree_mapent_umount_offsets.patch
+Patch97: autofs-5.1.8-fix-handling-of-incorrect-return-from-umount_ent.patch
+
+Patch98: autofs-5.1.7-make-NFS-version-check-flags-consistent.patch
+Patch99: autofs-5.1.7-refactor-get_nfs_info.patch
+Patch100: autofs-5.1.7-also-require-TCP_REQUESTED-when-setting-NFS-port.patch
+Patch101: autofs-5.1.8-bailout-on-rpc-systemerror.patch
+Patch102: autofs-5.1.8-fix-nfsv4-only-mounts-should-not-use-rpcbind.patch
+
+Patch103: autofs-5.1.8-dont-use-initgroups-at-spawn.patch
+
 %if %{with_systemd}
 BuildRequires: systemd-units
 BuildRequires: systemd-devel
@@ -115,7 +137,7 @@ BuildRequires: gcc
 BuildRequires: autoconf, openldap-devel, bison, flex, libxml2-devel
 BuildRequires: cyrus-sasl-devel, openssl-devel module-init-tools util-linux
 BuildRequires: e2fsprogs libtirpc-devel libsss_autofs
-BuildRequires: rpcgen pkgconfig krb5-devel
+BuildRequires: pkgconfig krb5-devel
 BuildRequires: make
 Conflicts: cyrus-sasl-lib < 2.1.23-9
 Requires: bash coreutils sed gawk grep module-init-tools /bin/ps
@@ -259,6 +281,26 @@ echo %{version}-%{release} > .version
 %patch84 -p1
 %patch85 -p1
 
+%patch86 -p1
+%patch87 -p1
+%patch88 -p1
+%patch89 -p1
+%patch90 -p1
+%patch91 -p1
+%patch92 -p1
+%patch93 -p1
+%patch94 -p1
+%patch95 -p1
+%patch96 -p1
+%patch97 -p1
+%patch98 -p1
+%patch99 -p1
+%patch100 -p1
+%patch101 -p1
+%patch102 -p1
+
+%patch103 -p1
+
 %build
 LDFLAGS=-Wl,-z,now
 %configure \
@@ -366,6 +408,41 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Mon May 30 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-31
+- bz2087535 - libnss_sss: threads stuck at sss_nss_lock from initgroups
+  - dont use initgroups() at spawn.
+  - comment out Patch1 and Patch2 since they have been merged into
+    the distribution tar (and so are not applied).
+- Resolves: rhbz#2087535
+
+* Mon May 16 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-30
+- bz2084108 - autofs is slow to mount when doing lookups returns multiple entries
+  - make NFS version check flags consistent.
+  - refactor get_nfs_info().
+  - also require TCP_REQUESTED when setting NFS port.
+  - bailout on rpc systemerror.
+  - fix nfsv4 only mounts should not use rpcbind.
+
+* Fri May 13 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-29
+- bz2056321 - autofs attempts unmount on directory in use
+  - remove nonstrict parameter from tree_mapent_umount_offsets().
+  - fix handling of incorrect return from umount_ent().
+- Resolves: rhbz#2056321
+
+* Wed May 11 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-28
+- bz2056320 - Using -hosts option does not work in RHEL 9
+  - fix root offset error handling.
+  - fix nonstrict fail handling of last offset mount.
+  - dont fail on duplicate offset entry tree add.
+  - fix loop under run in cache_get_offset_parent().
+  - simplify cache_add() a little.
+  - fix use after free in tree_mapent_delete_offset_tree().
+  - fix memory leak in xdr_exports().
+  - avoid calling pthread_getspecific() with NULL key_thread_attempt_id.
+  - fix sysconf(3) return handling.
+  - remove rpcgen dependedncy, it hasn't been needed since rev 10.
+- Related: rhbz#2056320
+
 * Sun Jan 09 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-27
 - bz2028746 - autofs service has not proper limits set to be able to handle
   many mounts
