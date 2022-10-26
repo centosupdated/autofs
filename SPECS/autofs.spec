@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 83%{?dist}
+Release: 84%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -267,6 +267,7 @@ Patch239: autofs-5.1.8-remove-nonstrict-parameter-from-tree_mapent_umount_offset
 Patch240: autofs-5.1.8-fix-handling-of-incorrect-return-from-umount_ent.patch
 
 Patch241: autofs-5.1.8-dont-use-initgroups-at-spawn.patch
+Patch242: autofs-5.1.8-fix-invalid-tsv-access.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -575,6 +576,7 @@ echo %{version}-%{release} > .version
 %patch239 -p1
 %patch240 -p1
 %patch241 -p1
+%patch242 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -670,6 +672,11 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Tue Oct 04 2022 Ian Kent <ikent@redhat.com> - 5.1.4-84
+- bz2130034 - automount -m crashes with Segmentation fault (core dumped)
+  - fix invalid tsv access.
+- Resolves: rhbz#2130034
+
 * Wed May 18 2022 Ian Kent <ikent@redhat.com> - 5.1.4-83
 - bz2069097 - libnss_sss: threads stuck at sss_nss_lock from initgroups
   - dont use initgroups() at spawn.
