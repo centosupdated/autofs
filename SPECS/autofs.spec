@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 91%{?dist}
+Release: 92%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -277,6 +277,7 @@ Patch248: autofs-5.1.8-fix-memory-leak-in-update_hosts_mounts.patch
 Patch249: autofs-5.1.7-fix-concat_options-error-handling.patch
 Patch250: autofs-5.1.8-fix-minus-only-option-handling-in-concat_options.patch
 Patch251: autofs-5.1.8-fix-incorrect-path-for-is_mounted-in-try_remount.patch
+Patch252: autofs-5.1.8-fail-on-empty-replicated-host-name.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -595,6 +596,7 @@ echo %{version}-%{release} > .version
 %patch249 -p1
 %patch250 -p1
 %patch251 -p1
+%patch252 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -690,6 +692,11 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Tue Jan 24 2023 Ian Kent <ikent@redhat.com> - 5.1.4-92
+- bz2161336 - Users can trigger a simple autofs DoS with wildcard automounter maps
+  - fail on empty trailing replicated host name.
+- Resolves: rhbz#2161336
+
 * Mon Dec 05 2022 Ian Kent <ikent@redhat.com> - 5.1.4-91
 - bz2148872 - autofs: errors in autofs-5.1.4-83.el8.x86_64 when restarting
   autofs with busy directories
