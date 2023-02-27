@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 92%{?dist}
+Release: 93%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -278,6 +278,8 @@ Patch249: autofs-5.1.7-fix-concat_options-error-handling.patch
 Patch250: autofs-5.1.8-fix-minus-only-option-handling-in-concat_options.patch
 Patch251: autofs-5.1.8-fix-incorrect-path-for-is_mounted-in-try_remount.patch
 Patch252: autofs-5.1.8-fail-on-empty-replicated-host-name.patch
+Patch253: autofs-5.1.8-improve-handling-of-ENOENT-in-sss-setautomntent.patch
+Patch254: autofs-5.1.8-dont-immediately-call-function-when-waiting.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -597,6 +599,8 @@ echo %{version}-%{release} > .version
 %patch250 -p1
 %patch251 -p1
 %patch252 -p1
+%patch253 -p1
+%patch254 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -692,6 +696,13 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Wed Feb 08 2023 Ian Kent <ikent@redhat.com> - 5.1.4-93
+- bz2165143 - Autofs reports can't connect to sssd, retry for 10 seconds when
+  real problem is empty LDAP object
+  - improve handling of ENOENT in sss setautomntent().
+  - dont immediately call function when waiting.
+- Resolves: rhbz#2165143
+
 * Tue Jan 24 2023 Ian Kent <ikent@redhat.com> - 5.1.4-92
 - bz2161336 - Users can trigger a simple autofs DoS with wildcard automounter maps
   - fail on empty trailing replicated host name.
