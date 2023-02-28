@@ -12,7 +12,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.7
-Release: 31%{?dist}
+Release: 32%{?dist}.1
 Epoch: 1
 License: GPLv2+
 Source: https://www.kernel.org/pub/linux/daemons/autofs/v5/autofs-%{version}-2.tar.gz
@@ -128,6 +128,7 @@ Patch101: autofs-5.1.8-bailout-on-rpc-systemerror.patch
 Patch102: autofs-5.1.8-fix-nfsv4-only-mounts-should-not-use-rpcbind.patch
 
 Patch103: autofs-5.1.8-dont-use-initgroups-at-spawn.patch
+Patch104: autofs-5.1.8-fix-invalid-tsv-access.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -300,6 +301,7 @@ echo %{version}-%{release} > .version
 %patch102 -p1
 
 %patch103 -p1
+%patch104 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -408,6 +410,16 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Fri Feb 03 2023 Ian Kent <ikent@redhat.com> - 1:5.1.7-32.el9_1.1
+- bz2166144 - automount -m crashes with Segmentation fault (core dumped)
+  - fix incorrect changelog date.
+- Related: rhbz#2166144
+
+* Fri Feb 03 2023 Ian Kent <ikent@redhat.com> - 1:5.1.7-32.el9_1
+- bz2166144 - automount -m crashes with Segmentation fault (core dumped)
+  - fix invalid tsv access.
+- Resolves: rhbz#2166144
+
 * Mon May 30 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-31
 - bz2087535 - libnss_sss: threads stuck at sss_nss_lock from initgroups
   - dont use initgroups() at spawn.
