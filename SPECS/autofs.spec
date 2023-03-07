@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.0.7
-Release: 116%{?dist}
+Release: 116%{?dist}.1
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -532,6 +532,7 @@ Patch927: autofs-5.1.6-fix-unlink-mounts-umount-order.patch
 Patch928: autofs-5.1.6-mount_nfs_c-fix-local-rdma-share-not-mounting.patch
 
 Patch929: autofs-5.1.6-fix-incorrect-logical-compare-in-unlink_mount_tree.patch
+Patch930: autofs-5.1.8-fix-kernel-mount-status-notification.patch
 
 Buildroot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 %if %{with_systemd}
@@ -1103,6 +1104,7 @@ echo %{version}-%{release} > .version
 %patch928 -p1
 
 %patch929 -p1
+%patch930 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -1200,6 +1202,12 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Wed Feb 08 2023 Ian Kent <ikent@redhat.com> - 5.0.7-116el7_9.1
+- bz2107752 - autofs: send FAIL cmd/ioctl mess when encountering problems
+  with mount trigger
+  - fix kernel mount status notification.
+- Resolves: rhbz#2107752
+
 * Fri Oct 30 2020 Ian Kent <ikent@redhat.com> - 5.0.7-116
 - bz1885511 - automount force unlink option (-F) does not work as expected
   on autofs-5.0.7-109.el7
