@@ -12,7 +12,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.7
-Release: 31%{?dist}
+Release: 36%{?dist}
 Epoch: 1
 License: GPLv2+
 Source: https://www.kernel.org/pub/linux/daemons/autofs/v5/autofs-%{version}-2.tar.gz
@@ -128,6 +128,16 @@ Patch101: autofs-5.1.8-bailout-on-rpc-systemerror.patch
 Patch102: autofs-5.1.8-fix-nfsv4-only-mounts-should-not-use-rpcbind.patch
 
 Patch103: autofs-5.1.8-dont-use-initgroups-at-spawn.patch
+Patch104: autofs-5.1.8-fix-invalid-tsv-access.patch
+Patch105: autofs-5.1.8-fix-missing-unlock-in-sasl_do_kinit_ext_cc.patch
+Patch106: autofs-5.1.8-fix-parse-module-instance-mutex-naming.patch
+Patch107: autofs-5.1.8-serialise-lookup-module-open-and-reinit.patch
+Patch108: autofs-5.1.8-coverity-fix-for-invalid-access.patch
+Patch109: autofs-5.1.8-fix-hosts-map-deadlock-on-restart.patch
+Patch110: autofs-5.1.8-fix-deadlock-with-hosts-map-reload.patch
+Patch111: autofs-5.1.8-fix-memory-leak-in-update_hosts_mounts.patch
+Patch112: autofs-5.1.8-fix-minus-only-option-handling-in-concat_options.patch
+Patch113: autofs-5.1.8-fix-incorrect-path-for-is_mounted-in-try_remount.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -300,6 +310,16 @@ echo %{version}-%{release} > .version
 %patch102 -p1
 
 %patch103 -p1
+%patch104 -p1
+%patch105 -p1
+%patch106 -p1
+%patch107 -p1
+%patch108 -p1
+%patch109 -p1
+%patch110 -p1
+%patch111 -p1
+%patch112 -p1
+%patch113 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -408,6 +428,41 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Tue Dec 06 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-36
+- bz2149013 - autofs: errors in autofs-5.1.4-83.el8.x86_64 when restarting
+  autofs with busy directories
+  - fix incorrect path for is_mounted() in try_remount().
+- Resolves: rhbz#2149013
+
+* Wed Nov 30 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-35
+- bz2145251 - RHEL9: automount does not handle null option string after
+  "-" anymore
+  - fix minus only option handling in concat_options().
+- Resolves: rhbz#2145251
+
+* Tue Nov 29 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-34
+- bz2147491 - segfault due to lookup_mod->context address being freed
+  and reused while multiple threads were using it
+  - fix parse module instance mutex naming.
+  - serialise lookup module open and reinit.
+  - coverity fix for invalid access.
+  - fix hosts map deadlock on restart.
+  - fix deadlock with hosts map reload.
+  - fix memory leak in update_hosts_mounts().
+- Resolves: rhbz#2147491
+
+* Mon Oct 31 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-33
+- bz2131907 - autofs: missing unlock in sasl_do_kinit_ext_cc()
+  - fix missing unlock in sasl_do_kinit_ext_cc().
+- Resolves: rhbz#2131907
+
+* Tue Oct 04 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-32
+- bz2122565 - automount -m crashes with Segmentation fault (core dumped)
+  - fix invalid tsv access.
+- bz2126176 - autofs: %changelog entries are out of order
+  - fix changelog date of out of order entry.
+- Resolves: rhbz#2122565 rhbz#2126176
+
 * Mon May 30 2022 Ian Kent <ikent@redhat.com> - 1:5.1.7-31
 - bz2087535 - libnss_sss: threads stuck at sss_nss_lock from initgroups
   - dont use initgroups() at spawn.
@@ -545,7 +600,7 @@ fi
     - fix incorrect changelog revision.
 - Resolves: rhbz#1942371
 
-* Tue Apr 13 2021 Ian Kent <ikent@redhat.com> - 1:5.1.7-12
+* Fri Apr 16 2021 Ian Kent <ikent@redhat.com> - 1:5.1.7-12
   - bz1948956 - Using -hosts option does not resolve host from /etc/hosts
   and mount failes
   - Coverity fixes (arising from RHEL-8 bug 1912106)
