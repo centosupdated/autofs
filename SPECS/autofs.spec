@@ -8,7 +8,7 @@
 Summary: A tool for automatically mounting and unmounting filesystems
 Name: autofs
 Version: 5.1.4
-Release: 83%{?dist}
+Release: 93%{?dist}
 Epoch: 1
 License: GPLv2+
 Group: System Environment/Daemons
@@ -267,6 +267,19 @@ Patch239: autofs-5.1.8-remove-nonstrict-parameter-from-tree_mapent_umount_offset
 Patch240: autofs-5.1.8-fix-handling-of-incorrect-return-from-umount_ent.patch
 
 Patch241: autofs-5.1.8-dont-use-initgroups-at-spawn.patch
+Patch242: autofs-5.1.8-fix-invalid-tsv-access.patch
+Patch243: autofs-5.1.8-fix-parse-module-instance-mutex-naming.patch
+Patch244: autofs-5.1.8-serialise-lookup-module-open-and-reinit.patch
+Patch245: autofs-5.1.8-coverity-fix-for-invalid-access.patch
+Patch246: autofs-5.1.8-fix-hosts-map-deadlock-on-restart.patch
+Patch247: autofs-5.1.8-fix-deadlock-with-hosts-map-reload.patch
+Patch248: autofs-5.1.8-fix-memory-leak-in-update_hosts_mounts.patch
+Patch249: autofs-5.1.7-fix-concat_options-error-handling.patch
+Patch250: autofs-5.1.8-fix-minus-only-option-handling-in-concat_options.patch
+Patch251: autofs-5.1.8-fix-incorrect-path-for-is_mounted-in-try_remount.patch
+Patch252: autofs-5.1.8-fail-on-empty-replicated-host-name.patch
+Patch253: autofs-5.1.8-improve-handling-of-ENOENT-in-sss-setautomntent.patch
+Patch254: autofs-5.1.8-dont-immediately-call-function-when-waiting.patch
 
 %if %{with_systemd}
 BuildRequires: systemd-units
@@ -575,6 +588,19 @@ echo %{version}-%{release} > .version
 %patch239 -p1
 %patch240 -p1
 %patch241 -p1
+%patch242 -p1
+%patch243 -p1
+%patch244 -p1
+%patch245 -p1
+%patch246 -p1
+%patch247 -p1
+%patch248 -p1
+%patch249 -p1
+%patch250 -p1
+%patch251 -p1
+%patch252 -p1
+%patch253 -p1
+%patch254 -p1
 
 %build
 LDFLAGS=-Wl,-z,now
@@ -670,6 +696,68 @@ fi
 %dir /etc/auto.master.d
 
 %changelog
+* Wed Feb 08 2023 Ian Kent <ikent@redhat.com> - 5.1.4-93
+- bz2165143 - Autofs reports can't connect to sssd, retry for 10 seconds when
+  real problem is empty LDAP object
+  - improve handling of ENOENT in sss setautomntent().
+  - dont immediately call function when waiting.
+- Resolves: rhbz#2165143
+
+* Tue Jan 24 2023 Ian Kent <ikent@redhat.com> - 5.1.4-92
+- bz2161336 - Users can trigger a simple autofs DoS with wildcard automounter maps
+  - fail on empty trailing replicated host name.
+- Resolves: rhbz#2161336
+
+* Mon Dec 05 2022 Ian Kent <ikent@redhat.com> - 5.1.4-91
+- bz2148872 - autofs: errors in autofs-5.1.4-83.el8.x86_64 when restarting
+  autofs with busy directories
+  - fix incorrect path for is_mounted() in try_remount().
+- Resolves: rhbz#2148872
+
+* Mon Dec 05 2022 Ian Kent <ikent@redhat.com> - 5.1.4-90
+- bz2149206 - RHEL9: automount does not handle null option string after
+  "-" anymore
+  - fix changelog entry.
+- Related: rhbz#2149206
+
+* Mon Dec 05 2022 Ian Kent <ikent@redhat.com> - 5.1.4-89
+- bz2149206 - RHEL9: automount does not handle null option string after
+  "-" anymore
+  - fix concat_options() error handling.
+  - fix minus only option handling in concat_options().
+- Resolves: rhbz#2149206
+
+* Tue Nov 29 2022 Ian Kent <ikent@redhat.com> - 5.1.4-88
+- bz2139504 - segfault due to lookup_mod->context address being freed
+  and reused while multiple threads were using it
+  - fix memory leak in update_hosts_mounts().
+- Related: rhbz#2139504
+
+* Sun Nov 27 2022 Ian Kent <ikent@redhat.com> - 5.1.4-87
+- bz2139504 - segfault due to lookup_mod->context address being freed
+  and reused while multiple threads were using it
+  - fix hosts map deadlock on restart.
+  - fix deadlock with hosts map reload.
+- Related: rhbz#2139504
+
+* Wed Nov 23 2022 Ian Kent <ikent@redhat.com> - 5.1.4-86
+- bz2139504 - segfault due to lookup_mod->context address being freed
+  and reused while multiple threads were using it
+  - coverity fix for invalid access.
+- Related: rhbz#2139504
+
+* Wed Nov 09 2022 Ian Kent <ikent@redhat.com> - 5.1.4-85
+- bz2139504 - segfault due to lookup_mod->context address being freed
+  and reused while multiple threads were using it
+  - fix parse module instance mutex naming.
+  - serialise lookup module open and reinit.
+- Resolves: rhbz#2139504
+
+* Tue Oct 04 2022 Ian Kent <ikent@redhat.com> - 5.1.4-84
+- bz2130034 - automount -m crashes with Segmentation fault (core dumped)
+  - fix invalid tsv access.
+- Resolves: rhbz#2130034
+
 * Wed May 18 2022 Ian Kent <ikent@redhat.com> - 5.1.4-83
 - bz2069097 - libnss_sss: threads stuck at sss_nss_lock from initgroups
   - dont use initgroups() at spawn.
